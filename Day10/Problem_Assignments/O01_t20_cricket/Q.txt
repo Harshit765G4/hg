@@ -1,0 +1,15 @@
+Context: You have 60 historical T20 match records in t20_match_outcomes.csv with 6 telemetry features (powerplay_runs, powerplay_wickets, death_over_economy, dot_ball_pct, boundary_rate, dew_factor) and binary target match_won (1 = Win, 0 = Loss). A logistic model or unregularized network either misses non-linear interactions (such as dew affecting death-over economy) or memorizes the training split.
+
+Deliverable: Complete capstone_t20_todo.ipynb using PyTorch (nn.Module, BCEWithLogitsLoss, DataLoader) and scikit-learn (train_test_split, StandardScaler, metrics).
+
+Required Steps & Acceptance Criteria:
+
+Leak-free split & scaling: Stratified 75/25 train/validation split (random_state=42); fit StandardScaler on training features only, then transform validation features.
+
+Tabular augmentation (train only): Implement Gaussian jitter augmentation (copies=4, noise_std=0.12) on standardized training features; keep validation untouched.
+
+Architecture: Build a multi-layer nn.Module (6 -> 32 -> 16 -> 1) using ReLU and Tanh activations plus Dropout (0.30, 0.20), returning raw logits (no Sigmoid inside forward).
+
+Regularized training & early stopping: Train with Adam (lr=0.005, weight_decay=1e-2 for L2 regularization), track total weight Frobenius norm per epoch, and restore the state_dict with lowest validation loss (patience=25).
+
+Evaluation & inference: Plot train/validation loss and Frobenius norm curves; compute sigmoid probabilities; report validation accuracy at thresholds 0.3, 0.5, and 0.7; render the 0.5 confusion matrix; score one unseen match scenario.

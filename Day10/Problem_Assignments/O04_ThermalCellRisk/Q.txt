@@ -1,0 +1,31 @@
+Title: Lab 04 (Sessions 1–9) — Lithium-Ion Cell Thermal Runaway Risk
+
+Context: battery_pack_events.csv (56 rows) records 6 pack-telemetry columns plus binary target thermal_alert (0 = Nominal, 1 = Alert). Borderline cells combine moderate overvoltage with rising internal resistance or cooling lag; linear models underfit the interaction while unregularized networks overfit the small fold.
+
+cell_v_max — Maximum cell voltage (V, peak voltage across series cells).
+
+temp_delta_c — Pack temperature delta (°C, rise above ambient coolant baseline).
+
+ir_mohm — Internal resistance (mΩ, milliohms; higher values increase Joule heating).
+
+c_rate_chg — Charge C-rate (C, charge current relative to nominal capacity).
+
+soc_pct — State of charge (%, remaining energy percentage).
+
+cool_flow_lpm — Coolant flow rate (L/min, thermal dissipation throughput).
+
+thermal_alert — Thermal runaway alert label (0 = Nominal, 1 = Alert).
+
+Deliverable: Complete capstone_battery_todo.ipynb using PyTorch and scikit-learn. No data leakage.
+
+Constraints & Checks:
+
+Stratified 75/25 split (SEED=42); fit StandardScaler strictly on the training fold.
+
+Augment training rows only via zero-mean Gaussian jitter (replicas=4, sigma=0.11).
+
+Architecture BatteryRiskNet: 6 -> 32 -> 16 -> 1 mixing Tanh and ReLU hidden blocks, Dropout (0.30, 0.20), raw logits only.
+
+Train with Adam (lr=2.5e-3, weight_decay=1.5e-2); track Frobenius norm sum across weight matrices per epoch; early-stop on validation loss (patience=28, min_delta=1e-4) and restore best state_dict.
+
+Plot loss and Frobenius norm curves. Print ROC-AUC and accuracy at [0.3, 0.5, 0.7]. Plot confusion matrix at 0.5. Score probe [4.24, 14.5, 38.0, 1.4, 88.0, 2.1].

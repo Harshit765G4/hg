@@ -1,0 +1,17 @@
+Microservice SLA Breach Prediction with Regularized PyTorch
+
+Context: You have 50 historical service-window telemetry records in cloud_sla_breaches.csv with 6 features (cpu_util_pct, p99_latency_ms, error_rate_pct, queue_depth, gc_pause_ms, deploy_churn_idx) and binary target sla_breached (1 = Breach, 0 = Healthy). High queue_depth and gc_pause_ms interact non-linearly during traffic spikes, so linear models underfit while unregularized networks memorize the small sample.
+
+Deliverable: Complete capstone_sla_todo.ipynb using PyTorch (nn.Module, BCEWithLogitsLoss, DataLoader) and scikit-learn (train_test_split, StandardScaler, metrics).
+
+Required Steps & Acceptance Criteria:
+
+Leak-free split & scaling: Stratified 76/24 train/validation split (random_state=42); fit StandardScaler on training features only, then transform validation features.
+
+Tabular augmentation (train only): Implement Gaussian jitter augmentation (copies=3, noise_std=0.10) on standardized training features; keep validation untouched.
+
+Architecture: Build SlaBreachNet (6 -> 24 -> 12 -> 1) using ReLU and Tanh activations plus Dropout (0.25, 0.15), returning raw logits.
+
+Regularized training & early stopping: Train with Adam (lr=0.004, weight_decay=1e-2), log total weight Frobenius norm per epoch, and restore the state_dict with lowest validation loss (patience=25).
+
+Evaluation & inference: Plot train/val loss and Frobenius norm curves; compute sigmoid probabilities; report validation accuracy at thresholds 0.3, 0.5, and 0.7; render the 0.5 confusion matrix; score one unseen service window.

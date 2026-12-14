@@ -1,0 +1,102 @@
+Session 1
+Introduction to Deep Learning
+Types of Deep Learning Models:
+- Feedforward Neural Networks
+- Convolutional Neural Networks (CNNs)
+- Recurrent Neural Networks (RNNs)
+- Long Short-Term Memory Networks (LSTMs)
+- Generative Adversarial Networks (GANs)
+
+Session 2
+Introduction to Deep Learning
+Key Concepts:
+- Neural Networks
+- Layers (Input, Hidden, Output)
+- Weights and Biases
+- Activation Functions
+- Forward and Backward Propagation
+- Loss Functions
+- Optimization (Gradient Descent)
+
+Session 3
+Shallow Neural Networks and Logistic Regression
+Key Concepts:
+- Shallow Neural Networks
+- Logistic Regression
+- Neuron(Perceptron/Unit)
+- Activation Functions (Sigmoid, Tanh, ReLU)
+- Forward and Backward Propagation
+- Loss functions and evaluation metrics
+- Cost function
+- Gradient Descent
+- BCE (Binary Cross-Entropy)
+- MSE (Mean Squared Error)
+
+Session 4
+Introduction to TensorFlow and Pytorch  
+Key Concepts:
+Tensor
+Device placement
+Eager execution
+Automatic differentiation(autograd . gradientTape)
+Logits
+Data
+- Datasets
+- DataLoader
+- Data preprocessing and augmentation
+Inference Mode
+- Model evaluation
+- Disabling gradient computation
+
+Session 5
+Sigmoid Model, Learning Rule & Evaluation
+Key Concepts:
+- Sigmoid activation function
+- Forward and backward propagation
+- Gradient descent and learning rules
+- Loss functions and evaluation metrics
+- Logit (the inverse of the sigmoid function)
+- BCE (Binary Cross-Entropy)
+- Accuracy, Precision, Recall, F1-Score
+- Cost function
+- Decision Threshold
+- Confusion Matrix
+- precision
+- recall
+
+Session 6
+Overview of Key Concepts in Deep Learning
+Shallow Neural Networks and Hidden Layers
+Notations: 
+X - Input features
+Y - Output labels
+W - Weights
+b - Biases
+Z - Linear combination of inputs and weights
+A - Activation output
+L - Number of layers
+m - Number of training examples
+Superscripts Convention:
+(i) \(A^{[l]}\) - Activation output of layer \(l\)
+(ii) \(W^{[l]}\) - Weights of layer \(l\)
+(iii) \(b^{[l]}\) - Biases of layer \(l\)
+Activation Functions of Shallow Neural Networks : Tanh, ReLU
+
+Session 7
+Parameters , Hyperparameters and Regularization
+l1(Lasso/Least Absolute Shrinkage and Selection Operator) and l2(Ridge/weight decay) Regularization
+Forbenius Norm (Frobenius Norm)
+
+Session 8
+Dropout, Early Stopping and Data Augmentation
+Inverted Dropout
+
+Session 9
+Vanishing Gradient and Gradient Explode
+Gradient Checking
+
+Session 10
+Batch Normalization and Data Normalization
+Input & Feature Normalization vs. Activation Normalization
+ Batch Normalization — Training & Inference Mechanics
+ LayerNorm, GroupNorm, InstanceNorm

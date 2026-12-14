@@ -1,0 +1,35 @@
+Practical Exam: Microservice SLA Breach Prediction (PyTorch Binary Classifier)
+
+Total Marks: 40
+
+Dataset:
+- File: cloud_sla_breaches.csv (50 records)
+- Features (6): cpu_util_pct, p99_latency_ms, error_rate_pct, queue_depth, gc_pause_ms, deploy_churn_idx
+- Target (1): sla_breached (1 = Breach, 0 = Healthy)
+
+Environment Setup (Prerequisite - ungraded):
+- Create and activate a dedicated virtual environment (for example, uv venv or python -m venv .venv), install dependencies from requirements.txt, and then run your implementation.
+
+Deliverable:
+- Complete capstone_sla_todo.py (mirroring the notebook workflow) using PyTorch (nn.Module, BCEWithLogitsLoss, DataLoader) and scikit-learn (train_test_split, StandardScaler, metrics).
+
+Required Steps, Acceptance Criteria & Marks Breakdown (40 Marks Total):
+1. Leak-free split & scaling (6 marks):
+   - Stratified 76/24 train/validation split (test_size=0.24, random_state=42).
+   - Fit StandardScaler on training features only; transform both splits to float32.
+2. Tabular augmentation (train only) (6 marks):
+   - Apply Gaussian jitter augmentation (copies=3, noise_std=0.10) on standardized training features.
+   - Keep validation data untouched.
+3. Architecture (6 marks):
+   - Build SlaBreachNet(nn.Module) with layers 6 -> 24 -> 12 -> 1 using ReLU and Tanh activations plus Dropout (p=0.25, p=0.15).
+   - Return raw logits from forward() (no Sigmoid inside forward).
+4. Regularized training & early stopping (12 marks):
+   - Train with Adam (lr=0.004, weight_decay=1e-2).
+   - Log train loss, validation loss, and total weight Frobenius norm per epoch.
+   - Early stopping (patience=25, improvement > 1e-4): copy best state_dict on lowest validation loss and restore it after training.
+5. Evaluation & inference (10 marks):
+   - Plot/save train & validation BCE loss curves and Frobenius norm curve.
+   - Compute sigmoid probabilities and ROC-AUC on validation features.
+   - Report validation accuracy at thresholds 0.3, 0.5, and 0.7.
+   - Render the confusion matrix at threshold 0.5.
+   - Score unseen service window [78.0, 460.0, 2.8, 64.0, 130.0, 0.6] and print its breach probability.

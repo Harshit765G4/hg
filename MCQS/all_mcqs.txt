@@ -1,0 +1,2044 @@
+ALL MCQs COMPILED — DAY-WISE (Day 1 to Day 9)
+======================================================================
+
+######################################################################
+  DAY1
+######################################################################
+
+FILE: Day1\MCQS_answers.txt
+GIVEN / UPDATED: 2026-11-27 09:43:29 +0530
+----------------------------------------------------------------------
+Day 1 - MCQs Answers (Source: Day1/MCQS.pptx)
+=============================================
+
+Quick Answer Key
+----------------
+Q1:  B    Q6:  C    Q11: C
+Q2:  C    Q7:  B    Q12: C
+Q3:  C    Q8:  B    Q13: B
+Q4:  B    Q9:  B    Q14: B
+Q5:  B    Q10: B    Q15: A
+
+
+======================================================================
+Section 1: Perceptron Foundations & Decision Boundaries
+======================================================================
+
+Q1. Who introduced the perceptron, and in which year?
+A) Geoffrey Hinton, 1986
+B) Frank Rosenblatt, 1958
+C) Yann LeCun, 1989
+D) Marvin Minsky, 1969
+Answer: B) Frank Rosenblatt, 1958
+Explanation: Frank Rosenblatt introduced the perceptron in 1958 as a foundational neural network model capable of learning.
+
+Q2. What type of classification problem is a single-layer perceptron limited to solving?
+A) Non-linearly separable problems
+B) Multi-class clustering problems
+C) Linearly separable problems
+D) Unsupervised density estimation problems
+Answer: C) Linearly separable problems
+Explanation: A single-layer perceptron uses a linear decision function and can only classify data that can be separated by a straight line or hyperplane.
+
+Q3. In a 2D input space, what represents a perceptron's decision boundary, and how does it generalize to higher dimensions?
+A) A circle; a sphere
+B) A curve; a spline
+C) A line; a hyperplane
+D) A step function; a sigmoid surface
+Answer: C) A line; a hyperplane
+Explanation: In 2D the linear decision boundary is a line, and in higher-dimensional spaces it generalizes to a hyperplane.
+
+Q4. Which limitation of single-layer perceptrons motivated the development of multi-layer perceptrons (MLPs)?
+A) Inability to compute weighted sums
+B) Inability to handle non-linear decision boundaries
+C) Lack of input features
+D) Inability to use floating-point weights
+Answer: B) Inability to handle non-linear decision boundaries
+Explanation: Single-layer perceptrons fail on non-linearly separable data, which led to MLPs using multiple layers and non-linear activation functions.
+
+Q5. Which layer of a multi-layer network extracts features and performs intermediate computations?
+A) Input layer
+B) Hidden layer(s)
+C) Output layer
+D) Bias layer
+Answer: B) Hidden layer(s)
+Explanation: Input layers receive features, hidden layer(s) perform intermediate computations and feature extraction, and output layers produce final predictions.
+
+
+======================================================================
+Section 2: Perceptrons vs. Neurons, Weights, and Bias
+======================================================================
+
+Q6. How do modern neural network neurons differ from simplified perceptrons?
+A) Neurons cannot use activation functions
+B) Neurons only perform binary linear classification
+C) Neurons use various activation functions and can model complex, non-linear relationships
+D) Perceptrons can approximate any continuous function on their own, while neurons cannot
+Answer: C) Neurons use various activation functions and can model complex, non-linear relationships
+Explanation: Modern neurons are more flexible than simplified binary perceptrons because they support diverse non-linear activation functions and complex mappings.
+
+Q7. What do weights on connections between neurons determine?
+A) Only the number of hidden layers
+B) The strength, direction, and influence of the input signal on the neuron's output
+C) The learning rate schedule
+D) The type of loss function used during training
+Answer: B) The strength, direction, and influence of the input signal on the neuron's output
+Explanation: Connection weights are learned numerical parameters that control the strength, direction, and impact of each input signal.
+
+Q8. Which equation correctly shows the linear combination z for input x, weight w, and bias b as given in the notes?
+A) z = w + x * b
+B) z = w * x + b
+C) z = (w + b) / x
+D) z = w * x - b
+Answer: B) z = w * x + b
+Explanation: For input x, weight w, and bias b, the weighted linear combination is z = w * x + b.
+
+Q9. What role does the bias term b serve in a neuron?
+A) It replaces the need for an activation function
+B) It shifts the activation function left or right to add flexibility in fitting data
+C) It forces weights to stay positive
+D) It stops backpropagation during training
+Answer: B) It shifts the activation function left or right to add flexibility in fitting data
+Explanation: Adding a bias shifts the activation function along the input axis, giving the model extra flexibility to fit data.
+
+
+======================================================================
+Section 3: Activation Functions
+======================================================================
+
+Q10. Why is differentiability important for activation functions in deep learning models?
+A) It guarantees zero training error in one epoch
+B) It allows gradients to be computed for backpropagation and gradient-based optimization
+C) It eliminates the need for weights and biases
+D) It converts non-linear data into linear data
+Answer: B) It allows gradients to be computed for backpropagation and gradient-based optimization
+Explanation: Deep learning relies on gradient-based optimization (like gradient descent), which requires differentiable activation functions to compute gradients during backpropagation.
+
+Q11. Which activation function maps inputs to a range between -1 and 1 and is zero-centered?
+A) Sigmoid
+B) ReLU
+C) Tanh
+D) Leaky ReLU
+Answer: C) Tanh
+Explanation: Tanh (hyperbolic tangent) outputs values in (-1, 1) and is zero-centered, which helps optimization compared to Sigmoid's (0, 1) range.
+
+Q12. Which statement accurately describes ReLU in the provided notes?
+A) Its equation is ReLU(x) = max(0.01x, x)
+B) It maps values strictly between 0 and 1
+C) It outputs x if positive and 0 otherwise, helping mitigate the vanishing gradient problem
+D) It suffers from the same severe vanishing gradient issue as Sigmoid for large positive x
+Answer: C) It outputs x if positive and 0 otherwise, helping mitigate the vanishing gradient problem
+Explanation: ReLU(x) = max(0, x) passes positive inputs directly and zeroes negative inputs, helping avoid vanishing gradients for positive values.
+
+Q13. What issue does Leaky ReLU help address by allowing a small non-zero gradient for negative inputs?
+A) Exploding batch sizes
+B) The "dying ReLU" problem where neurons become inactive and stop learning
+C) Overfitting on small datasets
+D) Non-differentiability at all positive values
+Answer: B) The "dying ReLU" problem where neurons become inactive and stop learning
+Explanation: Leaky ReLU (max(0.01x, x)) maintains a small positive slope for negative inputs so neurons do not get permanently stuck outputting zero.
+
+
+======================================================================
+Section 4: Backpropagation and Training
+======================================================================
+
+Q14. What are the two main steps of the backpropagation process listed in the text?
+A) Data normalization and feature selection
+B) Forward pass and backward pass
+C) Initialization and pruning
+D) Clustering and dimensionality reduction
+Answer: B) Forward pass and backward pass
+Explanation: Backpropagation first computes outputs and loss in the forward pass, then propagates errors backward to compute gradients and update weights in the backward pass.
+
+Q15. How does backpropagation compute gradients of the loss function with respect to each weight?
+A) Using the chain rule
+B) Using random search
+C) By setting biases to zero
+D) By removing hidden layers
+Answer: A) Using the chain rule
+Explanation: Backpropagation applies the chain rule of calculus to compute the gradient of the loss with respect to each weight across layers.
+
+======================================================================
+  END OF DAY1
+======================================================================
+
+
+######################################################################
+  DAY2
+######################################################################
+
+FILE: Day2\MCQ_1_answers.txt
+GIVEN / UPDATED: 2026-11-27 09:43:29 +0530
+----------------------------------------------------------------------
+Day 2 - MCQ 1 Answers (Source: Day2/support/MCQ_1.pptx)
+=======================================================
+
+Quick Answer Key
+----------------
+Q1:  B    Q6:  B    Q11: D
+Q2:  A    Q7:  C    Q12: B
+Q3:  B    Q8:  B    Q13: A
+Q4:  B    Q9:  C    Q14: B
+Q5:  C    Q10: B
+
+
+======================================================================
+Section 1: Deep Learning Overview & Core Architectures
+======================================================================
+
+Q1. What is Deep Learning?
+A) A rule-based programming approach using explicit decision trees
+B) A subset of Machine Learning focusing on neural networks with many layers to model complex patterns in data
+C) A database query technique for structured tabular data only
+D) A hardware acceleration standard for CPUs
+Answer: B) A subset of Machine Learning focusing on neural networks with many layers to model complex patterns in data
+
+Q2. Which list includes all five parts of Deep Learning explicitly named in the notes?
+A) ANN, CNN, RNN, LSTM, Transformers
+B) SVM, CNN, k-NN, LSTM, Naive Bayes
+C) ANN, PCA, RNN, Random Forest, Transformers
+D) CNN, RNN, DBSCAN, Linear Regression, Transformers
+Answer: A) ANN, CNN, RNN, LSTM, Transformers
+
+Q3. How is an Artificial Neural Network (ANN) defined in the provided notes?
+A) A statistical clustering algorithm that only operates on labeled spreadsheets
+B) A computational model emulating biological neural networks in the human brain using interconnected nodes ("neurons")
+C) A rule engine that requires explicit step-by-step instructions for every prediction
+D) A compression algorithm used solely for image files
+Answer: B) A computational model emulating biological neural networks in the human brain using interconnected nodes ("neurons")
+
+Q4. Which architecture is specialized for grid-like data such as images by learning spatial hierarchies of features?
+A) LSTM
+B) CNN
+C) Transformer
+D) Single-layer Perceptron
+Answer: B) CNN
+
+Q5. Which architecture uses self-attention mechanisms to process sequences in parallel?
+A) CNN
+B) RNN
+C) Transformer
+D) McCulloch-Pitts neuron
+Answer: C) Transformer
+
+Q6. How do LSTMs improve upon standard RNNs according to the notes?
+A) They remove all hidden layers from sequence models
+B) They capture long-term dependencies in sequences and address the vanishing gradient problem
+C) They convert sequential text into static 2D images
+D) They train without using any data
+Answer: B) They capture long-term dependencies in sequences and address the vanishing gradient problem
+
+
+======================================================================
+Section 2: History & Modern Computing Drivers
+======================================================================
+
+Q7. Who introduced artificial neurons in 1943?
+A) Frank Rosenblatt
+B) Marvin Minsky and Seymour Papert
+C) Warren McCulloch and Walter Pitts
+D) Geoffrey Hinton and Yann LeCun
+Answer: C) Warren McCulloch and Walter Pitts
+
+Q8. What occurred in 1969 according to the timeline?
+A) Frank Rosenblatt introduced the perceptron
+B) Marvin Minsky and Seymour Papert highlighted limitations of the perceptron
+C) Backpropagation became a popular training method
+D) Transformers replaced all neural networks
+Answer: B) Marvin Minsky and Seymour Papert highlighted limitations of the perceptron
+
+Q9. Which decade saw the backpropagation algorithm become a popular method for training neural networks in the notes?
+A) 1940s
+B) 1950s
+C) 1980s
+D) 2010s
+Answer: C) 1980s
+
+Q10. Which combination drove the prominence of Deep Learning starting in the late 2000s?
+A) Smaller datasets and single-core processors
+B) Powerful GPUs, large datasets, and the realization that deeper neural networks can achieve remarkable results on complex tasks
+C) Rule-based expert systems and punch cards
+D) Eliminating hidden layers from neural networks
+Answer: B) Powerful GPUs, large datasets, and the realization that deeper neural networks can achieve remarkable results on complex tasks
+
+
+======================================================================
+Section 3: Applications, Benefits & Industry Impact
+======================================================================
+
+Q11. Which task is NOT listed under Real-World Applications of ANN in the provided notes?
+A) Image recognition
+B) Speech recognition
+C) Autonomous driving
+D) Relational database normalization
+Answer: D) Relational database normalization
+
+Q12. Which benefit of ANNs refers to handling input data that contains errors or imperfections and still making accurate predictions?
+A) Adaptability
+B) Tolerance to Noisy Data
+C) Parallel Processing
+D) Manual Feature Engineering
+Answer: B) Tolerance to Noisy Data
+
+Q13. In which industry impact area do the notes mention optimizing production processes and predictive maintenance?
+A) Manufacturing
+B) Education
+C) Retail
+D) Media Streaming
+Answer: A) Manufacturing
+
+Q14. Which benefit allows ANNs to perform multiple computations simultaneously for faster processing and efficiency?
+A) Tolerance to Noisy Data
+B) Parallel Processing
+C) Static Rule Execution
+D) Linear Separability
+Answer: B) Parallel Processing
+
+======================================================================
+  END OF DAY2
+======================================================================
+
+
+######################################################################
+  DAY5
+######################################################################
+
+FILE: Day5\support\mcq.md
+GIVEN / UPDATED: 2026-11-30 12:46:28 +0530
+----------------------------------------------------------------------
+## Multiple-Choice Questions: Sessions 2–4 (Shallow Neural Networks, Logistic Regression, TensorFlow & PyTorch)
+
+### Section A: Shallow Neural Networks & Logistic Regression (Sessions 2 & 3)
+
+**Q1.** In binary logistic regression viewed as a single-neuron neural network, what do the model outputs represent after applying the sigmoid activation to $z = w^T x + b$?
+
+* A) Raw unnormalized logits on $(-\infty, +\infty)$
+* B) Estimated class probabilities $\hat{y} = P(y = 1 \mid x)$ on $(0, 1)$
+* C) Squared prediction errors averaged across $m$ samples
+* D) Gradients of the cost function with respect to $w$
+
+> **Answer:** **B** — Sigmoid maps real-valued logits $z$ into $(0, 1)$, interpreted as estimated probability $P(y = 1 \mid x)$.
+> **Example:** If $z = 1.5$, then $\hat{y} = \sigma(1.5) \approx 0.818$, meaning an 81.8% estimated probability that $y = 1$.
+
+**Q2.** For a binary logistic regression model with linear score $z = w^T x + b$, what is the shape of the decision boundary in feature space where $\hat{y} = 0.5$?
+
+* A) A curved parabola in feature space
+* B) A step function jumping at every feature value
+* C) A straight line or hyperplane ($w^T x + b = 0$) in feature space
+* D) A circle centered at the origin
+
+> **Answer:** **C** — Setting $w^T x + b = 0$ defines a linear boundary (line in 2D, hyperplane in higher dimensions).
+> **Example:** With $z = 2x_1 + x_2 - 3$, the boundary $2x_1 + x_2 - 3 = 0$ is a straight line in 2D separating $\hat{y} \ge 0.5$ from $\hat{y} < 0.5$.
+
+**Q3.** Why is Binary Cross-Entropy (Log Loss) generally preferred over Mean Squared Error (MSE) when training logistic regression with a sigmoid output?
+
+* A) Binary cross-entropy avoids computing derivatives during training
+* B) MSE with sigmoid creates a non-convex loss surface with flat plateaus that slow gradient descent
+* C) Binary cross-entropy automatically standardizes input features to zero mean and unit variance
+* D) MSE cannot be evaluated on floating-point predictions
+
+> **Answer:** **B** — MSE composed with sigmoid produces a non-convex surface with flat regions where gradients become very small.
+> **Example:** If $y = 1$ and $\hat{y} = 0.001$, MSE gives small gradient $2(\hat{y}-y)\hat{y}(1-\hat{y}) \approx -0.002$, whereas BCE gives steep gradient $\hat{y} - y = -0.999$.
+
+**Q4.** How does clipping predicted probabilities $\hat{y}$ to $[\epsilon, 1 - \epsilon]$ (e.g., $\epsilon = 10^{-15}$) prevent numerical instability in Binary Cross-Entropy?
+
+* A) It speeds up matrix multiplication on CPUs
+* B) It prevents $\log(0)$ from evaluating to `-inf` or `NaN` when probabilities round to `0.0` or `1.0`
+* C) It forces the decision threshold from `0.5` to `0.0`
+* D) It removes the need for a learning rate $\alpha$ during gradient descent
+
+> **Answer:** **B** — $\log(0)$ is undefined (`-inf`); clipping keeps inputs to $\log$ strictly positive inside $[\epsilon, 1 - \epsilon]$.
+> **Example:** Clipping $\hat{y} = 0.0$ to $\epsilon = 10^{-15}$ makes $-\ln(10^{-15}) \approx 34.54$ instead of `-ln(0) = inf`.
+
+**Q5.** Which statement accurately compares activation functions in shallow neural networks?
+
+* A) ReLU squashes outputs strictly into $(0, 1)$ like sigmoid
+* B) Tanh is centered around zero, while ReLU avoids saturation for positive inputs ($z > 0$)
+* C) Sigmoid never saturates when $\vert{}z\vert{}$ is very large
+* D) Hidden layers in shallow networks only work if they use linear activations
+
+> **Answer:** **B** — Tanh outputs span $(-1, 1)$ centered around `0`, while ReLU is linear with slope `1` for $z > 0$.
+> **Example:** $\tanh(-1) \approx -0.76$ and $\tanh(1) \approx +0.76$ (zero-centered), while $\text{ReLU}(5) = 5$ keeps gradient `1` without saturating.
+
+**Q6.** In vectorized gradient descent for logistic regression with sigmoid and binary cross-entropy (where $A = \hat{y}$ is the prediction vector/matrix and $Y$ is the target), what is the error term $dz$?
+
+* A) $A + Y$
+* B) $A \odot (1 - A)$
+* C) $A - Y$
+* D) $\frac{1}{m}(A - Y)^2$
+
+> **Answer:** **C** — For sigmoid + binary cross-entropy, the derivative of loss with respect to pre-activation $z$ simplifies cleanly to $A - Y$.
+> **Example:** If predicted $\hat{y} = 0.8$ and actual $y = 1$, then $dz = 0.8 - 1 = -0.2$ (negative, pushing $z$ upward).
+
+**Q7.** What happens during gradient descent when input features have vastly different scales (e.g., `50000` vs. `0.2`) or the learning rate $\alpha$ is set too large?
+
+* A) Feature scaling becomes unnecessary because weights automatically normalize inputs
+* B) Cost contours can elongate causing zig-zagging updates, and a high $\alpha$ can overshoot and diverge to `NaN`
+* C) A large $\alpha$ guarantees reaching the global minimum in a single step
+* D) Derivatives become exactly `1.0` across all iterations
+
+> **Answer:** **B** — Disparate feature scales distort the loss landscape, and an overly large learning rate $\alpha$ can cause oscillation or divergence (`NaN`).
+> **Example:** If feature 1 is salary (`50000`) and feature 2 is age (`0.2`), `lr = 0.1` causes huge updates on salary's weight and can diverge to `NaN`.
+
+**Q8.** During backpropagation in a shallow network with a hidden layer, why must error signals pass through the hidden layer's activation derivative $g'(z)$?
+
+* A) Because the chain rule multiplies local derivatives along each path from the cost $J$ back to earlier parameters
+* B) Because $g'(z)$ converts training labels into one-hot vectors
+* C) Because without $g'(z)$, the forward pass cannot cache intermediate activations
+* D) Because $g'(z)$ replaces the learning rate $\alpha$
+
+> **Answer:** **A** — By the chain rule, error sensitivity propagates backward through each layer's local derivative $g'(z)$.
+> **Example:** For a ReLU hidden unit with $z_1 = -2$, $g'(z_1) = 0$, so multiplying by $g'(z_1)$ blocks gradient flow back to its weights.
+
+**Q9.** When preparing a dataset in the lab workflow, where should scalers and missing-value imputers be fit?
+
+* A) On the combined full dataset before splitting so all statistics match
+* B) On the test set first so validation scores stay high
+* C) Strictly on the training split, then applied to validation and test splits to prevent data leakage
+* D) Only after training finishes on unscaled features
+
+> **Answer:** **C** — Fitting preprocessing transformations only on training data avoids leaking test/validation distribution information.
+> **Example:** Use `scaler.fit_transform(X_train)` and then `scaler.transform(X_test)`—never `fit` on `X_test`.
+
+**Q10.** During training and evaluation, which diagnostic helps distinguish a bad learning rate/scaling issue from overfitting?
+
+* A) Checking whether the cost curve rises, diverges to `NaN`, or stalls early versus comparing training performance against held-out test performance
+* B) Shuffling the test labels at every epoch
+* C) Removing all bias terms $b$ from every layer
+* D) Setting the learning rate $\alpha = 0$ after epoch 1
+
+> **Answer:** **A** — Optimization/scaling/learning-rate issues show up in training cost behavior, whereas overfitting shows up as a gap between strong train scores and weaker test scores.
+> **Example:** If train loss drops from `0.70` to `0.02` while test accuracy stays at `55%`, the issue is overfitting rather than learning rate.
+
+---
+
+### Section B: Introduction to TensorFlow and PyTorch (Session 4)
+
+**Q11.** What is the primary advantage of moving from hand-coded NumPy forward/backward passes to frameworks like TensorFlow/Keras and PyTorch as models grow more complex?
+
+* A) Automatic differentiation (`autograd` / `GradientTape`), hardware acceleration across CPUs/accelerators, and modular layers/optimizers
+* B) Elimination of the need to define loss functions or training loops
+* C) Automatic immunity to shape mismatches or data leakage
+* D) Conversion of all `float32` tensors into exact symbolic algebra expressions
+
+> **Answer:** **A** — Frameworks automate reverse-mode AD, accelerate tensor ops on hardware, and provide modular layers, losses, and optimizers.
+> **Example:** Instead of deriving and coding `dW1`, `db1`, `dW2`, `db2` in NumPy, `loss.backward()` in PyTorch computes all parameter gradients automatically.
+
+**Q12.** Which three metadata attributes define a tensor's structure, numeric representation, and execution location in deep learning frameworks?
+
+* A) `epoch`, `batch_size`, and `learning_rate`
+* B) `shape`, `dtype`, and `device`
+* C) `optimizer`, `metric`, and `checkpoint`
+* D) `gradient`, `bias`, and `threshold`
+
+> **Answer:** **B** — Every tensor has a `shape` (dimensions), `dtype` (numeric type such as `float32`), and `device` (`cpu` or accelerator like `cuda`).
+> **Example:** A tensor created with `torch.zeros((32, 10), dtype=torch.float32, device='cpu')` has `shape=(32, 10)`, `dtype=float32`, and `device=cpu`.
+
+**Q13.** Which runtime issue occurs when combining a tensor on `cpu` with a tensor on `cuda` (GPU), or mixing incompatible `dtype`s in an operation?
+
+* A) Automatic conversion to string arrays without error
+* B) Runtime errors or unintended memory/copy overhead due to device or dtype mismatch
+* C) Faster convergence of gradient descent
+* D) Automatic disabling of all gradients permanently
+
+> **Answer:** **B** — Operations across mismatched devices or incompatible dtypes fail at runtime or require explicit transfers/casts.
+> **Example:** Adding `x_cpu + y_cuda` raises `RuntimeError: Expected all tensors to be on the same device` unless moved with `.to(device)`.
+
+**Q14.** How does eager execution differ from graph / compiled execution (`@tf.function` or `torch.compile`)?
+
+* A) Eager execution compiles static graphs ahead of time, while graph mode forbids `print()` statements
+* B) Eager execution evaluates operations immediately as Python runs for easy debugging, whereas compiled graph mode optimizes and fuses operations for higher throughput
+* C) Graph mode only runs on CPUs and never uses accelerators
+* D) Eager execution cannot compute gradients
+
+> **Answer:** **B** — Eager mode runs ops immediately for easy inspection/debugging; compiled graphs optimize execution once shapes stabilize.
+> **Example:** In eager mode you can `print(x.shape)` anywhere; wrapping a step in `@tf.function` or `torch.compile` fuses ops for faster repeated runs.
+
+**Q15.** What can happen inside a compiled graph (`@tf.function` or `torch.compile`) if tensor shapes change repeatedly across calls?
+
+* A) It automatically deletes the model weights
+* B) It can trigger repeated graph retracing or compilation errors
+* C) It converts dynamic tensors into static Python integers permanently
+* D) It bypasses the loss function
+
+> **Answer:** **B** — Changing input shapes can force repeated tracing/recompilation or cause errors in compiled graphs.
+> **Example:** Calling `@tf.function` with batch sizes `32`, `17`, `9`, `4` on each step forces TensorFlow to retrace a new graph repeatedly.
+
+**Q16.** In PyTorch, what happens if you forget to call `optimizer.zero_grad()` between training steps?
+
+* A) Gradients are reset to `1.0` automatically
+* B) New gradients accumulate on top of stale `.grad` values from previous steps
+* C) `loss.backward()` raises a syntax error
+* D) Model parameters freeze and stop updating
+
+> **Answer:** **B** — PyTorch accumulates `.grad` across calls unless explicitly zeroed each iteration.
+> **Example:** If step 1 has `grad = 2.0` and step 2 has `grad = 1.5` without `zero_grad()`, `.grad` becomes `3.5` instead of `1.5`.
+
+**Q17.** In TensorFlow's `GradientTape` workflow, what does `with tf.GradientTape() as tape:` accomplish?
+
+* A) It splits the dataset into training and validation batches
+* B) It records operations during the forward pass so `tape.gradient(loss, params)` can compute derivatives via reverse-mode AD
+* C) It plots the training loss curve automatically
+* D) It converts Keras models into NumPy arrays
+
+> **Answer:** **B** — `GradientTape` tracks forward operations to compute reverse-mode gradients with respect to watched/trainable variables.
+> **Example:** Inside `with tf.GradientTape() as tape: loss = mse(y, model(x))`, `tape.gradient(loss, model.trainable_variables)` returns all gradients.
+
+**Q18.** What is a **logit** in the context of model outputs and loss functions?
+
+* A) The final evaluation metric printed after testing
+* B) A raw, unnormalized output score produced before applying an activation like sigmoid or softmax
+* C) A batch of shuffled training labels
+* D) A random seed used for reproducibility
+
+> **Answer:** **B** — Logits are unnormalized linear outputs prior to sigmoid/softmax normalization.
+> **Example:** If `nn.Linear` outputs `z = 2.2`, `2.2` is the raw logit; applying `torch.sigmoid(2.2)` turns it into probability `0.90`.
+
+**Q19.** Why is "double sigmoid / logit mismatch" a common bug when configuring classification models and losses?
+
+* A) Applying sigmoid inside the network and then passing those probabilities into a loss that already expects raw logits (or vice versa) distorts probabilities and gradients
+* B) Using `float32` instead of `float64` always causes a double sigmoid
+* C) `DataLoader` cannot batch outputs after sigmoid
+* D) `model.eval()` removes the final layer
+
+> **Answer:** **A** — Matching output representation (logits vs. probabilities) to the loss function's expected input prevents double-transformation bugs.
+> **Example:** Passing `torch.sigmoid(logits)` into `nn.BCEWithLogitsLoss()` applies sigmoid twice, squashing predictions toward `[0.5, 0.73]`.
+
+**Q20.** Why should you call `model.eval()` and use `with torch.no_grad()` (or `tf.stop_gradient`) during inference/evaluation?
+
+* A) To increase model depth by adding hidden layers
+* B) To switch layers like Dropout/BatchNorm to inference behavior and avoid storing gradient graphs, saving memory and speeding up evaluation
+* C) To shuffle the test dataset randomly every batch
+* D) To convert `float32` weights into `float64`
+
+> **Answer:** **B** — Inference mode disables training-specific layer behaviors and skips building gradient tapes, reducing memory use and overhead.
+> **Example:** Before scoring `X_test`, run `model.eval()` and `with torch.no_grad(): preds = model(X_test)` so Dropout is off and no graph is stored.
+
+FILE: Day5\support\mcq_1.md
+GIVEN / UPDATED: 2026-11-30 12:46:28 +0530
+----------------------------------------------------------------------
+## Challenging Scenario-Based MCQs: Matrix Shapes, Backpropagation Bugs & Framework Pitfalls
+
+### Questions
+
+**Q1.** You run a batch of $m = 64$ samples with $n = 10$ features through a dense layer with $h = 32$ hidden units using row-major convention $X \in \mathbb{R}^{64 \times 10}$, $W \in \mathbb{R}^{10 \times 32}$, and bias $b \in \mathbb{R}^{32}$. Later, a teammate passes a single sample reshaped to $x_{\text{single}} \in \mathbb{R}^{10}$ into $z = x_{\text{single}} W + b$ and computes $dz \in \mathbb{R}^{10 \times 32}$ instead of $\mathbb{R}^{32}$. If you compute $dw = X^T dz$ using a batch of $dz \in \mathbb{R}^{64 \times 32}$, what happens to the shape of $dw$?
+
+* A) $dw$ has shape $(10, 32)$, matching $W$ cleanly
+* B) $dw$ has shape $(32, 10)$, requiring a transpose before updating $W$
+* C) $dw$ has shape $(64, 64)$ due to outer-product contraction
+* D) It raises a `ValueError` because $X^T$ has shape $(10, 64)$ and $dz$ has shape $(64, 32)$
+
+> **Answer:** **A** — $X^T$ has shape $(10, 64)$ and $dz$ has shape $(64, 32)$, so `X.T @ dz` (or `np.dot(X.T, dz)`) produces shape $(10, 32)$, matching $W \in \mathbb{R}^{10 \times 32}$.
+> **Example:** With $X^T$ of shape `(10, 64)` and $dz$ of shape `(64, 32)`, `X.T @ dz` produces `(10, 32)`, matching $W$ of shape `(10, 32)`.
+
+**Q2.** You implement a 2-layer neural network in NumPy with row-wise samples $X \in \mathbb{R}^{m \times d}$, $W_1 \in \mathbb{R}^{d \times h}$, $b_1 \in \mathbb{R}^{1 \times h}$, $W_2 \in \mathbb{R}^{h \times 1}$, and $b_2 \in \mathbb{R}^{1 \times 1}$. In the backward pass, you write `dW1 = X @ dZ1` instead of `X.T @ dZ1`. When does this bug avoid a `ValueError` and silently corrupt training?
+
+* A) Whenever $m = d$ (number of training examples equals input feature count)
+* B) Whenever $h = 1$ (single hidden neuron)
+* C) Whenever $m$ is a multiple of $h$
+* D) Never; NumPy always blocks `X @ dZ1` when $d \ne h$
+
+> **Answer:** **A** — `X` has shape $(m, d)$ and `dZ1` has shape $(m, h)$. The inner dimensions of `X @ dZ1` are $d$ and $m$; if $m = d$, `X @ dZ1` has shape $(m, h)$ instead of $(d, h)$ and runs without a shape error while computing the wrong product.
+> **Example:** If `X` is `(10, 10)` ($m = d = 10$) and `dZ1` is `(10, 32)`, `X @ dZ1` outputs `(10, 32)` with no error—yet multiplies the wrong axes.
+
+**Q3.** During a training step for a binary classifier with sigmoid output $A \in \mathbb{R}^{m \times 1}$ and Binary Cross-Entropy loss, a developer accidentally computes the gradient with respect to the pre-activation $Z$ as `dZ = (A - Y) * (A * (1 - A))`—multiplying by the sigmoid derivative a second time. What is the consequence?
+
+* A) Gradients become exact for hinge loss instead of cross-entropy
+* B) When $A$ is near `0` or `1`, `dZ` gets multiplied by a tiny number a second time, shrinking gradients even closer to zero and slowing saturation recovery
+* C) It doubles the learning rate $\alpha$ automatically
+* D) It turns `dZ` into an array of ones
+
+> **Answer:** **B** — With sigmoid + BCE, $\frac{\partial \mathcal{L}}{\partial z} = a - y$ already incorporates the sigmoid derivative cancellation. Multiplying by $a(1 - a)$ again over-attenuates gradients, especially near `0` or `1`.
+> **Example:** At $A = 0.01, Y = 1$, true $dZ = -0.99$, but `(A - Y) * A * (1 - A)` shrinks it to `-0.0098`, stalling recovery.
+
+**Q4.** You write a custom shallow network in NumPy where hidden layer 1 uses `tanh` activation ($A_1 = \tanh(Z_1)$) and you forget to multiply the incoming hidden gradient by $1 - A_1^2$ during backpropagation. Which symptom is most likely during training?
+
+* A) The loss drops to exact `0.0` on iteration 1 regardless of learning rate
+* B) The hidden layer ignores the local slope of `tanh`, distorting gradient magnitudes and directions so weights can oscillate or fail to converge properly
+* C) `np.tanh` returns `NaN` for all inputs outside $[-1, 1]$
+* D) Bias gradients `db1` become identically zero
+
+> **Answer:** **B** — Backpropagation requires multiplying upstream error signals by the local derivative $\frac{d}{dz}\tanh(z) = 1 - \tanh^2(z) = 1 - a^2$. Dropping it distorts both gradient scale and direction.
+> **Example:** At $Z_1 = 3.0$, $A_1 \approx 0.995$ so $1 - A_1^2 \approx 0.01$; omitting $1 - A_1^2$ sends $100\times$ too much gradient to $W_1$.
+
+**Q5.** A trainer implements mini-batch gradient descent with batch size $B = 32$ and averages per-sample gradients inside each batch (`dW = (X_b.T @ dZ_b) / B`), then updates `W -= lr * dW`. They switch to full-batch gradient descent ($m = 1024$) and accidentally write `dW = X.T @ dZ` (forgetting `/ m`) while keeping `lr = 0.1`. What happens?
+
+* A) Effective step size scales up by $1024\times$ relative to the per-example average, making divergence or `NaN` much more likely
+* B) Effective step size shrinks by $1024\times$, causing training to stall
+* C) Nothing changes because `X.T @ dZ` already averages over $m$
+* D) `W` updates only once every $1024$ epochs
+
+> **Answer:** **A** — Omitting `/ m` makes the gradient roughly $m$ times larger than the mean gradient, so the same learning rate `lr` takes an $m\times$ larger step and easily overshoots into `NaN`.
+> **Example:** For $m = 1024$, `X.T @ dZ` is `1024x` larger than `(X.T @ dZ) / 1024`, so `lr = 0.1` acts like `lr = 102.4` and explodes.
+
+**Q6.** In PyTorch, you train a model across 50 epochs using `for x_batch, y_batch in loader:` and write:
+
+```python
+optimizer.zero_grad()
+preds = model(x_batch)
+loss = criterion(preds, y_batch)
+loss.backward()
+optimizer.step()
+
+```
+
+Now suppose you instead move `optimizer.zero_grad()` to right **after** `optimizer.step()`, and on the final batch of an epoch `loss.backward()` is skipped due to an `if` guard. What is the risk?
+
+* A) Gradients from the previous epoch's last batch remain in `.grad` and get added into the very first update of the next epoch
+* B) `optimizer.step()` throws an error if `.grad` is non-zero
+* C) PyTorch automatically detaches all model parameters
+* D) `model(x_batch)` runs in evaluation mode
+
+> **Answer:** **A** — If `optimizer.zero_grad()` is placed after `optimizer.step()` and a batch skips `loss.backward()`, leftover `.grad` values can persist into subsequent steps/epochs. Clearing gradients right before `loss.backward()` (or right after `optimizer.step()` unconditionally on every step) prevents stale gradients.
+> **Example:** If batch 10 skips `loss.backward()` and `zero_grad()` ran after `step()` on batch 9, batch 9's `.grad` is still sitting there for epoch 2 batch 1.
+
+**Q7.** In TensorFlow, you wrap a training step inside `@tf.function` and pass a Python list `features_list` instead of a `tf.Tensor` on every call, while also creating a new `tf.Variable` inside the decorated function on each step. What happens?
+
+* A) TensorFlow compiles once and runs faster on every call without warnings
+* B) Creating a `tf.Variable` inside `@tf.function` raises a `ValueError` (variables must be created outside/once), and passing varying Python structures can trigger retracing
+* C) `tf.GradientTape` automatically converts Python lists into `float64` constants with zero overhead
+* D) It switches the model to eager mode permanently for the entire notebook
+
+> **Answer:** **B** — TensorFlow forbids creating new `tf.Variable` instances inside `@tf.function` on repeated executions, and passing changing Python structures/lists can cause retracing.
+> **Example:** Writing `w = tf.Variable(1.0)` inside `@tf.function` raises `ValueError: tf.function only supports singleton tf.Variables created on the first call`.
+
+**Q8.** You build a binary classifier in PyTorch ending with `nn.Linear(16, 1)` (no `Sigmoid` layer) and train with `nn.BCEWithLogitsLoss()`. Later, during inference, you pass raw model outputs `out = model(x_test)` directly into `(out >= 0.5).int()` without applying `torch.sigmoid(out)`. What goes wrong?
+
+* A) Any raw logit $\ge 0.5$ is treated as class `1`, even though probability `0.5` corresponds to logit `0.0` ($\sigma(0) = 0.5$), misclassifying samples with logits in $[0.0, 0.5)$
+* B) `out >= 0.5` raises a `RuntimeError` because logits cannot be compared to floats
+* C) `BCEWithLogitsLoss` retroactively applies `sigmoid` during evaluation
+* D) All predictions become `0` for negative weights
+
+> **Answer:** **A** — `BCEWithLogitsLoss` applies sigmoid internally during training, so the model outputs logits $z$, not probabilities. Since $\sigma(0) = 0.5$, the probability threshold `0.5` equals logit `0.0`, not `0.5`.
+> **Example:** For a logit `z = 0.2`, `sigmoid(0.2) = 0.55` (Pass), but `(z >= 0.5)` evaluates `0.2 >= 0.5` -> `False` (wrongly predicts Fail).
+
+**Q9.** You evaluate a trained PyTorch classifier containing `nn.Dropout(p=0.5)` and `nn.BatchNorm1d(32)` on the validation set. You wrap the loop in `with torch.no_grad():` and print validation accuracy, which looks surprisingly noisy across repeated runs on the exact same validation loader. Which line did you miss?
+
+* A) `model.eval()` — without it, `Dropout` still randomly zeroes half the activations and `BatchNorm1d` still uses batch statistics instead of running estimates
+* B) `optimizer.zero_grad()` — required before calling `model(x_val)`
+* C) `torch.inference_mode()` — `torch.no_grad()` leaves dropout enabled by design
+* D) `.double()` — `float32` causes random noise in `BatchNorm1d`
+
+> **Answer:** **A** — `with torch.no_grad()` disables gradient tracking (saving memory), while `model.eval()` switches layers like `Dropout` and `BatchNorm1d` from training mode to inference mode.
+> **Example:** Running `model(x_val)` twice in training mode gives `82%` then `79%` accuracy because `Dropout(0.5)` still drops random neurons each pass.
+
+**Q10.** During a training run, a colleague notices `loss` is `NaN` starting at epoch 3. They add `with np.errstate(all="ignore"):` (or suppress warnings in Python) and see the `NaN` values disappear from console logs, yet `model` weights still contain `NaN`. Why?
+
+* A) Suppressing warnings hides messages only; it does not stop `inf` or `NaN` arithmetic from propagating through weights and gradients
+* B) `np.errstate` resets `NaN` values to `0.0` inside NumPy arrays
+* C) Warnings are only emitted after weights are repaired
+* D) `NaN` values only occur when `shuffle=False` in a data loader
+
+> **Answer:** **A** — Warning suppression only silences diagnostic messages; IEEE 754 `NaN` values still propagate through floating-point operations and parameter updates until addressed at the root cause (such as learning rate, scaling, or numerical stability).
+> **Example:** Wrapping diverging updates in `with np.errstate(all='ignore'):` hides `RuntimeWarning: invalid value`, but `weights` still turn into `[nan, nan]`.
+
+======================================================================
+  END OF DAY5
+======================================================================
+
+
+######################################################################
+  DAY6
+######################################################################
+
+FILE: Day6\support\mcq_ans.md
+GIVEN / UPDATED: 2026-12-01 17:39:42 +0530
+----------------------------------------------------------------------
+**Q1.** In neural network notation, what does the superscript $[l]$ indicate, and what does the superscript $(i)$ indicate?
+
+* A) $[l]$ indicates the $l$-th training example; $(i)$ indicates the $i$-th layer
+* B) $[l]$ indicates layer $l$ (weights, biases, pre-activations, activations); $(i)$ indicates the $i$-th training example out of $m$ samples
+* C) $[l]$ indicates the learning rate schedule; $(i)$ indicates the activation derivative
+* D) $[l]$ indicates the batch size; $(i)$ indicates the number of hidden units
+
+**Q2.** In a two-layer shallow neural network (input layer $[0]$, hidden layer $[1]$, output layer $[2]$) using the column-feature layout ($X \in \mathbb{R}^{n_x \times m}$ and $Y \in \mathbb{R}^{n_y \times m}$ with $n^{[1]} = n_h$ hidden units and $n^{[2]} = n_y$ output units), what are the shapes of $W^{[1]}$, $b^{[1]}$, $W^{[2]}$, and $b^{[2]}$?
+
+* A) $W^{[1]}: (n_x, n_h)$, $b^{[1]}: (1, n_h)$, $W^{[2]}: (n_h, n_y)$, $b^{[2]}: (1, n_y)$
+* B) $W^{[1]}: (n_h, n_x)$, $b^{[1]}: (n_h, 1)$, $W^{[2]}: (n_y, n_h)$, $b^{[2]}: (n_y, 1)$
+* C) $W^{[1]}: (n_h, m)$, $b^{[1]}: (n_h, m)$, $W^{[2]}: (n_y, m)$, $b^{[2]}: (n_y, m)$
+* D) $W^{[1]}: (n_x, m)$, $b^{[1]}: (n_x, 1)$, $W^{[2]}: (n_h, m)$, $b^{[2]}: (n_h, 1)$
+
+**Q3.** Why is keeping bias vectors as 2D column vectors of shape $(n^{[l]}, 1)$ rather than 1D arrays of shape $(n^{[l]},)$ helpful in vectorized NumPy implementations?
+
+* A) It eliminates the need for matrix multiplication in the forward pass
+* B) It aligns cleanly with $(n^{[l]}, m)$ activation matrices and pairs naturally with `np.sum(..., axis=1, keepdims=True)` without accidental 1D broadcasting bugs
+* C) It prevents the learning rate $\alpha$ from scaling weight updates
+* D) It automatically converts binary labels into multi-class one-hot vectors
+
+**Q4.** What happens if you mix up column-feature matrices ($X \in \mathbb{R}^{n_x \times m}$) with row-feature matrices ($X_{\text{row}} \in \mathbb{R}^{m \times n_x}$) without adjusting transposes and summation axes?
+
+* A) Gradients automatically transpose themselves during backpropagation
+* B) Matrix multiplication dimensions or reduction axes fail/misalign, producing shape errors or wrong gradient directions
+* C) The hidden layer automatically adds extra units to match dimensions
+* D) Binary cross-entropy loss becomes strictly zero
+
+**Q5.** Why does stacking multiple linear layers with identity/linear activations fail to learn nonlinear decision boundaries even with many hidden units?
+
+* A) Linear transformations cannot be differentiated with respect to weights
+* B) Composing linear/affine operations collapses into a single affine transformation, giving no more expressive power than a linear model
+* C) Bias terms are forced to equal zero in every layer after the first
+* D) Gradient descent cannot update parameters across more than one layer
+
+**Q6.** How does adding a hidden layer with nonlinear activations change decision boundaries compared to a single linear + sigmoid unit?
+
+* A) A single sigmoid unit only draws a linear boundary ($w^\top x + b = 0$), whereas a hidden layer combines nonlinear activations to form curved or localized decision regions on datasets like XOR or moons
+* B) A hidden layer forces every decision boundary to be a straight line through the origin
+* C) A single sigmoid unit can already separate arbitrary non-linearly separable clusters without hidden layers
+* D) Hidden layers replace the loss function during training
+
+**Q7.** What is the capacity trade-off when choosing the number of hidden units $n^{[1]}$?
+
+* A) Too few hidden units can underfit complex patterns, while too many units without proper controls or data can overfit noise
+* B) More hidden units always guarantee lower test error regardless of dataset size or noise
+* C) Fewer hidden units always increase overfitting on small datasets
+* D) Hidden unit count only affects inference speed, never model capacity
+
+**Q8.** Why does initializing all weights $W^{[1]}, W^{[2]}$ to exact `0` cause a training problem in a hidden-layer network?
+
+* A) Division by zero occurs during forward propagation
+* B) Symmetric hidden units receive identical activations and identical gradients, staying locked in symmetry so they fail to learn distinct features
+* C) The sigmoid activation function cannot output values below `0.5`
+* D) Binary cross-entropy loss becomes negative for all inputs
+
+**Q9.** Which statement accurately describes $\tanh(z)$ and its derivative?
+
+* A) $\tanh(z) \in (0, 1)$ with derivative $\tanh^2(z)$
+* B) $\tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}} \in (-1, 1)$, zero-centered around `0`, with derivative $1 - \tanh^2(z)$
+* C) $\tanh(z) = \max(0, z)$ with derivative `1` for all $z$
+* D) $\tanh(z)$ never saturates for large positive or negative values of $z$
+
+**Q10.** Which statement accurately describes $\text{ReLU}(z)$ and its main edge case?
+
+* A) $\text{ReLU}(z) = \max(0, z)$ has derivative `1` for $z > 0$ and `0` for $z < 0$, and can suffer from "dying ReLU" if a unit stays at $z \le 0$ with zero gradient
+* B) $\text{ReLU}(z)$ outputs values strictly in $(-1, 1)$ and is zero-centered
+* C) $\text{ReLU}(z)$ has derivative `2z` for all positive inputs
+* D) $\text{ReLU}(z)$ cannot be used in hidden layers of shallow networks
+
+**Q11.** In the forward pass of a two-layer network with hidden activation $g^{[1]}$ and sigmoid output $\sigma$, which sequence of equations is correct?
+
+* A) $Z^{[1]} = W^{[1]} X + b^{[1]}$, $A^{[1]} = g^{[1]}(Z^{[1]})$, $Z^{[2]} = W^{[2]} A^{[1]} + b^{[2]}$, $\hat{Y} = A^{[2]} = \sigma(Z^{[2]})$
+* B) $Z^{[1]} = \sigma(W^{[1]} X + b^{[1]})$, $A^{[1]} = Z^{[1]}$, $Z^{[2]} = g^{[1]}(W^{[2]} A^{[1]} + b^{[2]})$, $\hat{Y} = A^{[2]}$
+* C) $A^{[1]} = W^{[1]} X + b^{[1]}$, $Z^{[1]} = \sigma(A^{[1]})$, $\hat{Y} = W^{[2]} Z^{[1]} + b^{[2]}$
+* D) $Z^{[2]} = W^{[1]} X + b^{[1]}$, $A^{[2]} = g^{[1]}(Z^{[2]})$, $Z^{[1]} = W^{[2]} A^{[2]} + b^{[2]}$
+
+**Q12.** In backpropagation for a two-layer network with sigmoid output and binary cross-entropy loss across $m$ samples, how is $dZ^{[1]}$ computed after obtaining $dZ^{[2]} = A^{[2]} - Y$ and $dA^{[1]} = (W^{[2]})^\top dZ^{[2]}$?
+
+* A) $dZ^{[1]} = dA^{[1]} + g^{[1]\prime}(Z^{[1]})$
+* B) $dZ^{[1]} = dA^{[1]} \odot g^{[1]\prime}(Z^{[1]})$
+* C) $dZ^{[1]} = (W^{[1]})^\top dA^{[1]}$
+* D) $dZ^{[1]} = \frac{1}{m} \sum dA^{[1]}$
+
+**Q13.** During the two-class neural network lab workflow, how should dataset splitting and feature standardization be handled?
+
+* A) Standardize the entire dataset first, then split into train and test sets
+* B) Split into train and test sets first, fit standardization strictly on the training split, and apply those training parameters to the test split
+* C) Fit standardization on the test set so test accuracy is maximized
+* D) Skip standardization whenever a hidden layer is present
+
+**Q14.** When cross-entropy loss fails to decrease, rises, or becomes `NaN` during training, which checks should you run first?
+
+* A) Learning rate magnitude, gradient signs / `1/m` scaling, `log(0)` or logit numerical stability, feature scaling, and tensor/matrix shapes
+* B) Deleting the test set and increasing hidden units to `10,000`
+* C) Turning off gradient descent and keeping weights fixed at initialization
+* D) Replacing binary labels with random floating-point noise
+
+**Q15.** Why is it important to check both training and test metrics (and keep test data out of threshold tuning) during decision boundary evaluation?
+
+* A) High training accuracy alone can hide overfitting/poor generalization, and tuning thresholds on test data leaks test information into evaluation
+* B) Test set accuracy is always lower than training accuracy even on constant predictors
+* C) Decision boundaries cannot be plotted without training on test labels
+* D) Thresholding at `0.5` is invalid for any binary classifier
+
+---
+
+### Answer Key & Brief Explanations
+
+1. **B** — Superscript $[l]$ identifies layer $l$ (parameters, pre-activations, activations), while $(i)$ indexes the $i$-th training example out of $m$ total samples.
+2. **B** — Under the column-feature layout ($n_x \times m$), $W^{[1]} \in \mathbb{R}^{n_h \times n_x}$, $b^{[1]} \in \mathbb{R}^{n_h \times 1}$, $W^{[2]} \in \mathbb{R}^{n_y \times n_h}$, and $b^{[2]} \in \mathbb{R}^{n_y \times 1}$.
+3. **B** — Shape $(n^{[l]}, 1)$ broadcasts cleanly across $m$ columns and pairs directly with `np.sum(..., axis=1, keepdims=True)` without 1D shape surprises.
+4. **B** — Mixing column-feature and row-feature conventions without adjusting matrix transposes or summation axes causes shape errors or incorrect gradients.
+5. **B** — Composing linear/affine transformations without nonlinear activations collapses into a single affine transformation, limiting the network to linear boundaries.
+6. **A** — A single linear + sigmoid unit draws only a linear boundary, whereas a nonlinear hidden layer lets the model form curved or localized decision regions.
+7. **A** — Too few hidden units can underfit curved patterns, while excessive capacity without regularization or sufficient data can overfit noise.
+8. **B** — Initializing all weights to zero keeps symmetric hidden units producing identical activations and gradients so they cannot learn distinct features.
+9. **B** — $\tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}} \in (-1, 1)$ is zero-centered around `0` with derivative $1 - \tanh^2(z)$, saturating near $\pm 1$ for large $\vert{}z\vert{}$.
+10. **A** — $\text{ReLU}(z) = \max(0, z)$ has derivative `1` for $z > 0$ and `0` for $z < 0$; units staying at $z \le 0$ get zero gradient ("dying ReLU").
+11. **A** — Forward propagation computes $Z^{[1]} = W^{[1]}X + b^{[1]}$, $A^{[1]} = g^{[1]}(Z^{[1]})$, $Z^{[2]} = W^{[2]}A^{[1]} + b^{[2]}$, and $\hat{Y} = A^{[2]} = \sigma(Z^{[2]})$.
+12. **B** — By the chain rule, $dZ^{[1]} = dA^{[1]} \odot g^{[1]\prime}(Z^{[1]})$ propagates error backward through the hidden activation derivative.
+13. **B** — Split into train and test sets first, fit scaling strictly on the training split, and apply those statistics to the test set to avoid leakage.
+14. **A** — Stalled, rising, or `NaN` loss typically points to learning rate choice, gradient signs/`1/m` scaling, numerical stability, feature scaling, or shape mismatches.
+15. **A** — Comparing train vs. test performance exposes overfitting, while keeping test data isolated prevents threshold tuning leakage.
+
+FILE: Day6\support\mcq_q.md
+GIVEN / UPDATED: 2026-12-01 17:19:44 +0530
+----------------------------------------------------------------------
+**Q1.** In neural network notation, what does the superscript $[l]$ indicate, and what does the superscript $(i)$ indicate?
+
+* A) $[l]$ indicates the $l$-th training example; $(i)$ indicates the $i$-th layer
+* B) $[l]$ indicates layer $l$ (weights, biases, pre-activations, activations); $(i)$ indicates the $i$-th training example out of $m$ samples
+* C) $[l]$ indicates the learning rate schedule; $(i)$ indicates the activation derivative
+* D) $[l]$ indicates the batch size; $(i)$ indicates the number of hidden units
+
+**Q2.** In a two-layer shallow neural network (input layer $[0]$, hidden layer $[1]$, output layer $[2]$) using the column-feature layout ($X \in \mathbb{R}^{n_x \times m}$ and $Y \in \mathbb{R}^{n_y \times m}$ with $n^{[1]} = n_h$ hidden units and $n^{[2]} = n_y$ output units), what are the shapes of $W^{[1]}$, $b^{[1]}$, $W^{[2]}$, and $b^{[2]}$?
+
+* A) $W^{[1]}: (n_x, n_h)$, $b^{[1]}: (1, n_h)$, $W^{[2]}: (n_h, n_y)$, $b^{[2]}: (1, n_y)$
+* B) $W^{[1]}: (n_h, n_x)$, $b^{[1]}: (n_h, 1)$, $W^{[2]}: (n_y, n_h)$, $b^{[2]}: (n_y, 1)$
+* C) $W^{[1]}: (n_h, m)$, $b^{[1]}: (n_h, m)$, $W^{[2]}: (n_y, m)$, $b^{[2]}: (n_y, m)$
+* D) $W^{[1]}: (n_x, m)$, $b^{[1]}: (n_x, 1)$, $W^{[2]}: (n_h, m)$, $b^{[2]}: (n_h, 1)$
+
+**Q3.** Why is keeping bias vectors as 2D column vectors of shape $(n^{[l]}, 1)$ rather than 1D arrays of shape $(n^{[l]},)$ helpful in vectorized NumPy implementations?
+
+* A) It eliminates the need for matrix multiplication in the forward pass
+* B) It aligns cleanly with $(n^{[l]}, m)$ activation matrices and pairs naturally with `np.sum(..., axis=1, keepdims=True)` without accidental 1D broadcasting bugs
+* C) It prevents the learning rate $\alpha$ from scaling weight updates
+* D) It automatically converts binary labels into multi-class one-hot vectors
+
+**Q4.** What happens if you mix up column-feature matrices ($X \in \mathbb{R}^{n_x \times m}$) with row-feature matrices ($X_{\text{row}} \in \mathbb{R}^{m \times n_x}$) without adjusting transposes and summation axes?
+
+* A) Gradients automatically transpose themselves during backpropagation
+* B) Matrix multiplication dimensions or reduction axes fail/misalign, producing shape errors or wrong gradient directions
+* C) The hidden layer automatically adds extra units to match dimensions
+* D) Binary cross-entropy loss becomes strictly zero
+
+**Q5.** Why does stacking multiple linear layers with identity/linear activations fail to learn nonlinear decision boundaries even with many hidden units?
+
+* A) Linear transformations cannot be differentiated with respect to weights
+* B) Composing linear/affine operations collapses into a single affine transformation, giving no more expressive power than a linear model
+* C) Bias terms are forced to equal zero in every layer after the first
+* D) Gradient descent cannot update parameters across more than one layer
+
+**Q6.** How does adding a hidden layer with nonlinear activations change decision boundaries compared to a single linear + sigmoid unit?
+
+* A) A single sigmoid unit only draws a linear boundary ($w^\top x + b = 0$), whereas a hidden layer combines nonlinear activations to form curved or localized decision regions on datasets like XOR or moons
+* B) A hidden layer forces every decision boundary to be a straight line through the origin
+* C) A single sigmoid unit can already separate arbitrary non-linearly separable clusters without hidden layers
+* D) Hidden layers replace the loss function during training
+
+**Q7.** What is the capacity trade-off when choosing the number of hidden units $n^{[1]}$?
+
+* A) Too few hidden units can underfit complex patterns, while too many units without proper controls or data can overfit noise
+* B) More hidden units always guarantee lower test error regardless of dataset size or noise
+* C) Fewer hidden units always increase overfitting on small datasets
+* D) Hidden unit count only affects inference speed, never model capacity
+
+**Q8.** Why does initializing all weights $W^{[1]}, W^{[2]}$ to exact `0` cause a training problem in a hidden-layer network?
+
+* A) Division by zero occurs during forward propagation
+* B) Symmetric hidden units receive identical activations and identical gradients, staying locked in symmetry so they fail to learn distinct features
+* C) The sigmoid activation function cannot output values below `0.5`
+* D) Binary cross-entropy loss becomes negative for all inputs
+
+**Q9.** Which statement accurately describes $\tanh(z)$ and its derivative?
+
+* A) $\tanh(z) \in (0, 1)$ with derivative $\tanh^2(z)$
+* B) $\tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}} \in (-1, 1)$, zero-centered around `0`, with derivative $1 - \tanh^2(z)$
+* C) $\tanh(z) = \max(0, z)$ with derivative `1` for all $z$
+* D) $\tanh(z)$ never saturates for large positive or negative values of $z$
+
+**Q10.** Which statement accurately describes $\text{ReLU}(z)$ and its main edge case?
+
+* A) $\text{ReLU}(z) = \max(0, z)$ has derivative `1` for $z > 0$ and `0` for $z < 0$, and can suffer from "dying ReLU" if a unit stays at $z \le 0$ with zero gradient
+* B) $\text{ReLU}(z)$ outputs values strictly in $(-1, 1)$ and is zero-centered
+* C) $\text{ReLU}(z)$ has derivative `2z` for all positive inputs
+* D) $\text{ReLU}(z)$ cannot be used in hidden layers of shallow networks
+
+**Q11.** In the forward pass of a two-layer network with hidden activation $g^{[1]}$ and sigmoid output $\sigma$, which sequence of equations is correct?
+
+* A) $Z^{[1]} = W^{[1]} X + b^{[1]}$, $A^{[1]} = g^{[1]}(Z^{[1]})$, $Z^{[2]} = W^{[2]} A^{[1]} + b^{[2]}$, $\hat{Y} = A^{[2]} = \sigma(Z^{[2]})$
+* B) $Z^{[1]} = \sigma(W^{[1]} X + b^{[1]})$, $A^{[1]} = Z^{[1]}$, $Z^{[2]} = g^{[1]}(W^{[2]} A^{[1]} + b^{[2]})$, $\hat{Y} = A^{[2]}$
+* C) $A^{[1]} = W^{[1]} X + b^{[1]}$, $Z^{[1]} = \sigma(A^{[1]})$, $\hat{Y} = W^{[2]} Z^{[1]} + b^{[2]}$
+* D) $Z^{[2]} = W^{[1]} X + b^{[1]}$, $A^{[2]} = g^{[1]}(Z^{[2]})$, $Z^{[1]} = W^{[2]} A^{[2]} + b^{[2]}$
+
+**Q12.** In backpropagation for a two-layer network with sigmoid output and binary cross-entropy loss across $m$ samples, how is $dZ^{[1]}$ computed after obtaining $dZ^{[2]} = A^{[2]} - Y$ and $dA^{[1]} = (W^{[2]})^\top dZ^{[2]}$?
+
+* A) $dZ^{[1]} = dA^{[1]} + g^{[1]\prime}(Z^{[1]})$
+* B) $dZ^{[1]} = dA^{[1]} \odot g^{[1]\prime}(Z^{[1]})$
+* C) $dZ^{[1]} = (W^{[1]})^\top dA^{[1]}$
+* D) $dZ^{[1]} = \frac{1}{m} \sum dA^{[1]}$
+
+**Q13.** During the two-class neural network lab workflow, how should dataset splitting and feature standardization be handled?
+
+* A) Standardize the entire dataset first, then split into train and test sets
+* B) Split into train and test sets first, fit standardization strictly on the training split, and apply those training parameters to the test split
+* C) Fit standardization on the test set so test accuracy is maximized
+* D) Skip standardization whenever a hidden layer is present
+
+**Q14.** When cross-entropy loss fails to decrease, rises, or becomes `NaN` during training, which checks should you run first?
+
+* A) Learning rate magnitude, gradient signs / `1/m` scaling, `log(0)` or logit numerical stability, feature scaling, and tensor/matrix shapes
+* B) Deleting the test set and increasing hidden units to `10,000`
+* C) Turning off gradient descent and keeping weights fixed at initialization
+* D) Replacing binary labels with random floating-point noise
+
+**Q15.** Why is it important to check both training and test metrics (and keep test data out of threshold tuning) during decision boundary evaluation?
+
+* A) High training accuracy alone can hide overfitting/poor generalization, and tuning thresholds on test data leaks test information into evaluation
+* B) Test set accuracy is always lower than training accuracy even on constant predictors
+* C) Decision boundaries cannot be plotted without training on test labels
+* D) Thresholding at `0.5` is invalid for any binary classifier
+
+---
+
+======================================================================
+  END OF DAY6
+======================================================================
+
+
+######################################################################
+  DAY7
+######################################################################
+
+FILE: Day7\support\mcq_ans.md
+GIVEN / UPDATED: 2026-12-02 15:32:00 +0530
+----------------------------------------------------------------------
+# Session 7 — Multiple-Choice Questions (Parameters vs. Hyperparameters & Regularization)
+
+## 1. Parameters vs. Hyperparameters & Data Split Hygiene
+
+**Q1.** Which items are classified as **parameters** rather than **hyperparameters** in a neural network?
+
+A) Learning rate ($\alpha$), number of epochs, and regularization strength ($\lambda$)
+
+B) Weights ($W^{[l]}$) and biases ($b^{[l]}$) learned from training data via forward and backward propagation
+
+C) Hidden layer width ($n^{[l]}$), layer count ($L$), and optimizer choice
+
+D) Batch size and activation function selection
+
+**Q2.** Which dataset split is used to compare hyperparameter configurations ($\alpha$, $\lambda$, network depth/width) and guide early stopping before final evaluation?
+
+A) Training set only
+
+B) Validation (dev) set
+
+C) Test set
+
+D) Unscaled raw input array
+
+**Q3.** What is a key risk of repeatedly tuning hyperparameters directly on the **test set**?
+
+A) It prevents gradient descent from updating biases
+
+B) It leaks test signal into model selection and produces overly optimistic generalization estimates
+
+C) It forces all weights to become exact zeros
+
+D) It eliminates the need for a cost function
+
+**Q4.** How should standardization statistics (training feature means $\mu$ and standard deviations $\sigma$) be handled across splits?
+
+A) Recomputed separately on validation and test sets before prediction
+
+B) Fitted strictly on the training split and reused unchanged on validation and test sets
+
+C) Treated as hyperparameters tuned via grid search on test data
+
+D) Set to zero before every forward pass
+
+---
+
+## 2. Generalization, Overfitting & Underfitting
+
+**Q5.** What typically characterizes a high-capacity neural network that is **overfitting** (high variance)?
+
+A) High training loss and high validation loss
+
+B) Very low training loss paired with noticeably higher validation/test error
+
+C) Zero parameters in all hidden layers
+
+D) Identical predictions across every input sample
+
+**Q6.** What happens if regularization strength $\lambda$ is set **too high**?
+
+A) Weights are shrunk excessively, flattening capacity and risking **underfitting** (high bias) on both train and validation data
+
+B) Training loss automatically drops to zero in one epoch
+
+C) Validation data becomes part of the gradient update step
+
+D) Backpropagation skips the chain rule
+
+**Q7.** Why are bias terms ($b^{[l]}$) typically left **unregularized** in neural networks?
+
+A) Biases cannot be differentiated with respect to cost
+
+B) Biases act as baseline shifts/offsets rather than feature slopes, so penalizing them rarely reduces variance and can cause unnecessary underfitting
+
+C) Biases are always larger than weights in every layer
+
+D) Regularizing biases makes the Frobenius norm undefined
+
+---
+
+## 3. L1, L2 Regularization, Elastic Net & Frobenius Norm
+
+**Q8.** For a layer weight matrix $W^{[l]}$, what is the **L2 regularization** gradient term added to $dW_{\text{data}}^{[l]}$ in the regularized cost $J_{\text{L2}} = J_{\text{data}} + \frac{\lambda}{2m}\sum_{l=1}^{L}\Vert{}W^{[l]}\Vert{}_F^2$?
+
+A) $\frac{\lambda}{m} \operatorname{sign}(W^{[l]})$
+
+B) $\frac{\lambda}{m} W^{[l]}$
+
+C) $\frac{\lambda}{2m} \Vert{}W^{[l]}\Vert{}_1$
+
+D) $\alpha \cdot dW_{\text{data}}^{[l]}$
+
+**Q9.** How does **L1 regularization** differ in its effect on weights compared to **L2 regularization**?
+
+A) L1 smoothly shrinks all weights proportionally without exact zeros, whereas L1 pushes weak weights toward **exact zero** (sparsity)
+
+B) L1 pushes weak or redundant weights toward **exact zero** (inducing sparsity), whereas L2 shrinks weights smoothly proportionally without forcing exact zeros
+
+C) L1 increases weight magnitudes exponentially
+
+D) L2 is only defined for non-differentiable step functions
+
+**Q10.** What does **Elastic Net** combine?
+
+A) Batch normalization and dropout
+
+B) Both L1 ($\lambda_1 \Vert{}W\Vert{}_1$) and L2 ($\frac{\lambda_2}{2}\Vert{}W\Vert{}_F^2$) penalties
+
+C) Momentum and early stopping without a loss function
+
+D) Forward pass only and zero backward passes
+
+**Q11.** For a matrix $W \in \mathbb{R}^{a \times b}$, which expression equals the **squared Frobenius norm** $\Vert{}W\Vert{}_F^2$?
+
+A) $\sqrt{\sum_{i=1}^{a}\sum_{j=1}^{b} W_{ij}^2}$
+
+B) $\sum_{i=1}^{a}\sum_{j=1}^{b} W_{ij}^2 = \operatorname{tr}(W^\top W)$
+
+C) $\sum_{i=1}^{a}\sum_{j=1}^{b} \vert{}W_{ij}\vert{}$
+
+D) $\max_{i,j} \vert{}W_{ij}\vert{}$
+
+**Q12.** Why is the squared Frobenius norm $\Vert{}W^{[l]}\Vert{}_F^2$ (often with $\frac{1}{2m}$) convenient in L2 regularization?
+
+A) Squaring removes the square root so the penalty is smooth and differentiable, and $\frac{1}{2}$ cancels the exponent $2$ on differentiation to yield $\frac{\lambda}{m}W^{[l]}$
+
+B) It makes weight matrices non-square automatically
+
+C) It replaces the need for a learning rate $\alpha$
+
+D) It prevents any weight updates during training
+
+---
+
+## 4. Training Dynamics, Edge Cases & Lab Workflow
+
+**Q13.** In the L2 weight update $W^{[l]} \leftarrow \left(1 - \frac{\alpha \lambda}{m}\right)W^{[l]} - \alpha\, dW_{\text{data}}^{[l]}$, what edge case occurs if $\frac{\alpha \lambda}{m} > 1$?
+
+A) The weight-decay multiplier becomes negative, causing oscillation or divergence
+
+B) Validation accuracy is guaranteed to equal $100\%$
+
+C) Batch size $m$ automatically doubles
+
+D) Gradients become identical across all epochs
+
+**Q14.** Why should you log **both** unregularized data loss ($J_{\text{data}}$) and total regularized cost ($J_{\text{total}}$) during experiments across different $\lambda$ values?
+
+A) Because $J_{\text{total}}$ includes the penalty term and increases with $\lambda$, making raw $J_{\text{total}}$ misleading when comparing classification/data fit across different $\lambda$ settings
+
+B) Because $J_{\text{data}}$ is only computed on the test set
+
+C) Because L1 penalty is always negative
+
+D) Because gradient checking cannot run when $\lambda = 0$
+
+**Q15.** What happens if input features have widely different numeric scales (e.g., one feature in thousands and another near $0$–$1$) when applying weight regularization?
+
+A) Regularization applies equally to all weight entries regardless of feature scale, penalizing weights on smaller-scale features disproportionately unless features are scaled first
+
+B) Unscaled features make backpropagation unnecessary
+
+C) L2 regularization automatically rescales input columns to unit variance
+
+D) Gradient descent stops after one epoch
+
+---
+
+## Answer Key
+
+1. **B** — Parameters ($W^{[l]}, b^{[l]}$) are learned from training data via gradient descent, whereas $\alpha$, $\lambda$, layer/unit counts, epochs, batch size, and optimizers are hyperparameters.
+2. **B** — The validation (dev) set is used to compare hyperparameter settings and guide early stopping while keeping the test set untouched for final evaluation.
+3. **B** — Repeated hyperparameter tuning on the test set leaks test information into model selection and inflates expected generalization performance.
+4. **B** — Normalization statistics ($\mu, \sigma$) must be computed on the training split and applied unchanged to validation and test data to avoid data leakage.
+5. **B** — Overfitting (high variance) appears when a model fits training examples/noise closely (low train loss) but generalizes poorly to unseen validation/test data.
+6. **A** — Excessively large $\lambda$ shrinks weights strongly, restricting model flexibility and causing underfitting (high bias).
+7. **B** — Biases shift decision thresholds/intercepts rather than scaling feature interactions, so penalizing biases is generally unnecessary and can harm fit.
+8. **B** — Differentiating $\frac{\lambda}{2m}\Vert{}W^{[l]}\Vert{}_F^2$ with respect to $W^{[l]}$ gives $\frac{\lambda}{m}W^{[l]}$.
+9. **B** — L1 adds a constant-magnitude subgradient step $\frac{\lambda}{m}\operatorname{sign}(W^{[l]})$ that drives weak/redundant weights to exact zero (sparsity), while L2 shrinks weights smoothly proportionally to $W^{[l]}$.
+10. **B** — Elastic Net combines L1 ($\lambda_1 \Vert{}W\Vert{}_1$) and L2 ($\frac{\lambda_2}{2}\Vert{}W\Vert{}_F^2$) regularization terms.
+11. **B** — $\Vert{}W\Vert{}_F^2 = \sum_{i,j} W_{ij}^2 = \operatorname{tr}(W^\top W)$ (whereas $\Vert{}W\Vert{}_F$ has the square root).
+12. **A** — Squaring removes the square root for smooth differentiation, and the $\frac{1}{2}$ factor cancels the power of $2$ to give a clean linear derivative $\frac{\lambda}{m}W^{[l]}$.
+13. **A** — When $\frac{\alpha \lambda}{m} > 1$, the decay factor $\left(1 - \frac{\alpha \lambda}{m}\right)$ becomes negative, leading to unstable oscillations or divergence.
+14. **A** — Larger $\lambda$ increases the regularization penalty inside $J_{\text{total}}$, so tracking $J_{\text{data}}$ alongside $J_{\text{total}}$ is essential for fair comparisons across $\lambda$ values.
+15. **A** — Because weight penalties act on weight magnitudes rather than input feature units, unscaled features can cause uneven impact across features unless inputs are standardized first.
+
+FILE: Day7\support\mcq_q.md
+GIVEN / UPDATED: 2026-12-03 10:28:26 +0530
+----------------------------------------------------------------------
+# Session 7 — Multiple-Choice Questions (Parameters vs. Hyperparameters & Regularization)
+
+## 1. Parameters vs. Hyperparameters & Data Split Hygiene
+
+**Q1.** Which items are classified as **parameters** rather than **hyperparameters** in a neural network?
+
+* A) Learning rate ($\alpha$), number of epochs, and regularization strength ($\lambda$)
+* B) Weights ($W^{[l]}$) and biases ($b^{[l]}$) learned from training data via forward and backward propagation
+* C) Hidden layer width ($n^{[l]}$), layer count ($L$), and optimizer choice
+* D) Batch size and activation function selection
+
+> **Answer:** **B** — Weights $W^{[l]}$ and biases $b^{[l]}$ are learned automatically during training, whereas $\alpha$, $\lambda$, epochs, batch size, and layer widths are hyperparameters.
+> **Example:** In a 2-layer network, `W1` and `b1` are updated by `optimizer.step()`, while `lr=0.01` and `hidden_dim=16` are set before training starts.
+
+**Q2.** Which dataset split is used to compare hyperparameter configurations ($\alpha$, $\lambda$, network depth/width) and guide early stopping before final evaluation?
+
+* A) Training set only
+* B) Validation (dev) set
+* C) Test set
+* D) Unscaled raw input array
+
+> **Answer:** **B** — The validation (dev) set is used to compare hyperparameter settings and decide when to trigger early stopping.
+> **Example:** Testing $\lambda \in \{0.001, 0.01, 0.1\}$ on `X_val` picks the best $\lambda$ without touching `X_test`.
+
+**Q3.** What is a key risk of repeatedly tuning hyperparameters directly on the **test set**?
+
+* A) It prevents gradient descent from updating biases
+* B) It leaks test signal into model selection and produces overly optimistic generalization estimates
+* C) It forces all weights to become exact zeros
+* D) It eliminates the need for a cost function
+
+> **Answer:** **B** — Tuning on the test set leaks test information into model choices, making final test accuracy overly optimistic.
+> **Example:** If you pick the checkpoint with highest `X_test` accuracy after 20 runs, `X_test` no longer measures unseen generalization.
+
+**Q4.** How should standardization statistics (training feature means $\mu$ and standard deviations $\sigma$) be handled across splits?
+
+* A) Recomputed separately on validation and test sets before prediction
+* B) Fitted strictly on the training split and reused unchanged on validation and test sets
+* C) Treated as hyperparameters tuned via grid search on test data
+* D) Set to zero before every forward pass
+
+> **Answer:** **B** — Fit `StandardScaler` on `X_train` only, then call `.transform()` on `X_val` and `X_test` with those same $\mu$ and $\sigma$.
+> **Example:** `scaler.fit_transform(X_train)` followed by `scaler.transform(X_val)` and `scaler.transform(X_test)`.
+
+---
+
+## 2. Generalization, Overfitting & Underfitting
+
+**Q5.** What typically characterizes a high-capacity neural network that is **overfitting** (high variance)?
+
+* A) High training loss and high validation loss
+* B) Very low training loss paired with noticeably higher validation/test error
+* C) Zero parameters in all hidden layers
+* D) Identical predictions across every input sample
+
+> **Answer:** **B** — Overfitting (high variance) shows near-zero training error alongside much higher validation/test error.
+> **Example:** A model with 99.5% training accuracy but 72% validation accuracy has memorized training noise.
+
+**Q6.** What happens if regularization strength $\lambda$ is set **too high**?
+
+* A) Weights are shrunk excessively, flattening capacity and risking **underfitting** (high bias) on both train and validation data
+* B) Training loss automatically drops to zero in one epoch
+* C) Validation data becomes part of the gradient update step
+* D) Backpropagation skips the chain rule
+
+> **Answer:** **A** — Excessively large $\lambda$ forces weights near zero, flattening the model and causing underfitting (high bias).
+> **Example:** Setting $\lambda = 100$ shrinks $W^{[l]} \approx 0$ so the network predicts nearly a constant value on both train and val sets.
+
+**Q7.** Why are bias terms ($b^{[l]}$) typically left **unregularized** in neural networks?
+
+* A) Biases cannot be differentiated with respect to cost
+* B) Biases act as baseline shifts/offsets rather than feature slopes, so penalizing them rarely reduces variance and can cause unnecessary underfitting
+* C) Biases are always larger than weights in every layer
+* D) Regularizing biases makes the Frobenius norm undefined
+
+> **Answer:** **B** — Biases only shift activation thresholds rather than scaling input features, so regularizing them risks underfitting without helping variance.
+> **Example:** In PyTorch `AdamW` / weight decay setups, `bias` parameters are commonly excluded from weight decay while `weight` matrices are decayed.
+
+---
+
+## 3. L1, L2 Regularization, Elastic Net & Frobenius Norm
+
+**Q8.** For a layer weight matrix $W^{[l]}$, what is the **L2 regularization** gradient term added to $dW_{\text{data}}^{[l]}$ in the regularized cost $J_{\text{L2}} = J_{\text{data}} + \frac{\lambda}{2m}\sum_{l=1}^{L}\Vert{}W^{[l]}\Vert{}_F^2$?
+
+* A) $\frac{\lambda}{m} \operatorname{sign}(W^{[l]})$
+* B) $\frac{\lambda}{m} W^{[l]}$
+* C) $\frac{\lambda}{2m} \Vert{}W^{[l]}\Vert{}_1$
+* D) $\alpha \cdot dW_{\text{data}}^{[l]}$
+
+> **Answer:** **B** — Differentiating $\frac{\lambda}{2m}\|W^{[l]}\|_F^2$ with respect to $W^{[l]}$ gives $\frac{\lambda}{m}W^{[l]}$.
+> **Example:** If $W = 2.0$, $\lambda = 0.1$, and $m = 10$, L2 adds $\frac{0.1}{10}(2.0) = 0.02$ to $dW$.
+
+**Q9.** How does **L1 regularization** differ in its effect on weights compared to **L2 regularization**?
+
+* A) L1 smoothly shrinks all weights proportionally without exact zeros, whereas L1 pushes weak weights toward **exact zero** (sparsity)
+* B) L1 pushes weak or redundant weights toward **exact zero** (inducing sparsity), whereas L2 shrinks weights smoothly proportionally without forcing exact zeros
+* C) L1 increases weight magnitudes exponentially
+* D) L2 is only defined for non-differentiable step functions
+
+> **Answer:** **B** — L1 adds a constant-magnitude nudge $\frac{\lambda}{m}\operatorname{sign}(W^{[l]})$ that drives weak weights to exact `0` (sparsity), while L2 shrinks weights proportionally.
+> **Example:** On a noisy feature, L1 can push its weight to `0.0` (feature selection), whereas L2 shrinks it to something small like `0.003`.
+
+**Q10.** What does **Elastic Net** combine?
+
+* A) Batch normalization and dropout
+* B) Both L1 ($\lambda_1 \Vert{}W\Vert{}_1$) and L2 ($\frac{\lambda_2}{2}\Vert{}W\Vert{}_F^2$) penalties
+* C) Momentum and early stopping without a loss function
+* D) Forward pass only and zero backward passes
+
+> **Answer:** **B** — Elastic Net combines both L1 ($\lambda_1\|W\|_1$) and L2 ($\frac{\lambda_2}{2}\|W\|_F^2$) penalties.
+> **Example:** Using $\lambda_1 = 0.01$ and $\lambda_2 = 0.05$ drops useless features to `0` while keeping correlated features balanced.
+
+**Q11.** For a matrix $W \in \mathbb{R}^{a \times b}$, which expression equals the **squared Frobenius norm** $\Vert{}W\Vert{}_F^2$?
+
+* A) $\sqrt{\sum_{i=1}^{a}\sum_{j=1}^{b} W_{ij}^2}$
+* B) $\sum_{i=1}^{a}\sum_{j=1}^{b} W_{ij}^2 = \operatorname{tr}(W^\top W)$
+* C) $\sum_{i=1}^{a}\sum_{j=1}^{b} \vert{}W_{ij}\vert{}$
+* D) $\max_{i,j} \vert{}W_{ij}\vert{}$
+
+> **Answer:** **B** — The squared Frobenius norm sums all squared entries: $\sum_{i,j} W_{ij}^2 = \operatorname{tr}(W^\top W)$.
+> **Example:** For $W = [[1, 2], [3, 4]]$, $\|W\|_F^2 = 1^2 + 2^2 + 3^2 + 4^2 = 30$ (no square root).
+
+**Q12.** Why is the squared Frobenius norm $\Vert{}W^{[l]}\Vert{}_F^2$ (often with $\frac{1}{2m}$) convenient in L2 regularization?
+
+* A) Squaring removes the square root so the penalty is smooth and differentiable, and $\frac{1}{2}$ cancels the exponent $2$ on differentiation to yield $\frac{\lambda}{m}W^{[l]}$
+* B) It makes weight matrices non-square automatically
+* C) It replaces the need for a learning rate $\alpha$
+* D) It prevents any weight updates during training
+
+> **Answer:** **A** — Squaring removes the square root for smooth differentiation, and $\frac{1}{2}$ cancels the factor of $2$ in the derivative.
+> **Example:** $\frac{d}{dW}\left(\frac{\lambda}{2m} W^2\right) = \frac{\lambda}{2m}(2W) = \frac{\lambda}{m}W$.
+
+---
+
+## 4. Training Dynamics, Edge Cases & Lab Workflow
+
+**Q13.** In the L2 weight update $W^{[l]} \leftarrow \left(1 - \frac{\alpha \lambda}{m}\right)W^{[l]} - \alpha\, dW_{\text{data}}^{[l]}$, what edge case occurs if $\frac{\alpha \lambda}{m} > 1$?
+
+* A) The weight-decay multiplier becomes negative, causing oscillation or divergence
+* B) Validation accuracy is guaranteed to equal $100\%$
+* C) Batch size $m$ automatically doubles
+* D) Gradients become identical across all epochs
+
+> **Answer:** **A** — When $\frac{\alpha\lambda}{m} > 1$, the factor $\left(1 - \frac{\alpha\lambda}{m}\right)$ becomes negative, flipping weight signs every step and causing oscillation or divergence.
+> **Example:** If $\alpha = 0.5$, $\lambda = 30$, and $m = 10$, then $1 - \frac{15}{10} = -0.5$, reversing the weight sign on every update.
+
+**Q14.** Why should you log **both** unregularized data loss ($J_{\text{data}}$) and total regularized cost ($J_{\text{total}}$) during experiments across different $\lambda$ values?
+
+* A) Because $J_{\text{total}}$ includes the penalty term and increases with $\lambda$, making raw $J_{\text{total}}$ misleading when comparing classification/data fit across different $\lambda$ settings
+* B) Because $J_{\text{data}}$ is only computed on the test set
+* C) Because L1 penalty is always negative
+* D) Because gradient checking cannot run when $\lambda = 0$
+
+> **Answer:** **A** — $J_{\text{total}}$ includes the $\lambda$-scaled penalty, so larger $\lambda$ raises $J_{\text{total}}$ even when data fit is unchanged.
+> **Example:** Comparing $J_{\text{data}}$ separately lets you see whether higher $\lambda$ actually improved or hurt fit on the dataset.
+
+**Q15.** What happens if input features have widely different numeric scales (e.g., one feature in thousands and another near $0$–$1$) when applying weight regularization?
+
+* A) Regularization applies equally to all weight entries regardless of feature scale, penalizing weights on smaller-scale features disproportionately unless features are scaled first
+* B) Unscaled features make backpropagation unnecessary
+* C) L2 regularization automatically rescales input columns to unit variance
+* D) Gradient descent stops after one epoch
+
+> **Answer:** **A** — A feature in thousands needs tiny weights while a $[0, 1]$ feature needs larger weights, so uniform regularization penalizes the small-scale feature's weights much harder.
+> **Example:** If salary is in `[20000, 100000]` and age ratio is in `[0, 1]`, standardize both with `StandardScaler` before applying L2 regularization.
+
+======================================================================
+  END OF DAY7
+======================================================================
+
+
+######################################################################
+  DAY8
+######################################################################
+
+FILE: Day8\support\mcq_a.md
+GIVEN / UPDATED: 2026-12-03 16:57:22 +0530
+----------------------------------------------------------------------
+# Session 8 — Multiple Choice Questions (MCQs)
+
+**Track:** Next-Gen AI: Deep Neural Networks | **Topics:** Inverted Dropout, Early Stopping, Data Augmentation & Ablation Workflows
+
+---
+
+## Questions
+
+### Q1. Purpose of Inverted Dropout Scaling
+In inverted dropout with drop probability $p$ (keep probability $1 - p$), why are surviving hidden activations divided by $(1 - p)$ during training?
+
+- **A)** To force gradients to decay exponentially across deep layers
+- **B)** To keep expected activation magnitudes consistent between training and deterministic test-time inference without rescaling weights at test time
+- **C)** To prevent validation loss from fluctuating across mini-batches
+- **D)** To convert binary masks into continuous L2 weight penalties
+
+### Q2. Backward Pass Mask Alignment
+During backpropagation through a hidden layer using inverted dropout with cached mask $D^{[l]}$ and drop rate $p$, which expression correctly propagates the upstream gradient $dA^{[l]}$?
+
+- **A)** $d\tilde{A}^{[l]} = dA^{[l]} \odot (1 - D^{[l]})$
+- **B)** $d\tilde{A}^{[l]} = \frac{dA^{[l]} \odot D^{[l]}}{1 - p}$
+- **C)** $d\tilde{A}^{[l]} = dA^{[l]} \cdot (1 - p)$ using a freshly sampled random mask
+- **D)** $d\tilde{A}^{[l]} = dA^{[l]} \odot D^{[l]}$ without dividing by $(1 - p)$
+
+### Q3. Evaluation Mode & Determinism
+A colleague evaluates a neural network on the validation set while dropout is still active ($p = 0.3$). What is the primary issue with this evaluation?
+
+- **A)** Validation predictions become stochastic and non-deterministic across repeated passes over the same data
+- **B)** Training weights are automatically overwritten with validation gradients
+- **C)** The forward pass skips activation functions completely
+- **D)** The loss function switches from cross-entropy to mean squared error
+
+### Q4. Early Stopping & Checkpoint Restoration
+Why is it standard practice in early stopping to save a snapshot of the model parameters whenever validation loss improves and restore that best snapshot after stopping?
+
+- **A)** Because the final epoch after `patience` non-improving checks typically has higher validation loss than the earlier best epoch
+- **B)** Because training loss is guaranteed to reach zero at the exact stopping epoch
+- **C)** Because saving checkpoints eliminates the need for a separate validation set
+- **D)** Because restoring weights automatically removes dead ReLU units
+
+### Q5. Early Stopping & Data Leakage
+Which early-stopping setup introduces data leakage into model selection?
+
+- **A)** Monitoring validation loss with `patience = 10` and restoring the lowest-validation-loss weights
+- **B)** Using a small `min_delta` to ignore tiny validation noise
+- **C)** Monitoring test loss to choose the stopping epoch and best checkpoint
+- **D)** Logging both training loss and validation loss per epoch while selecting checkpoints strictly by validation loss
+
+### Q6. Strict Split Isolation for Data Augmentation
+When applying Gaussian jitter or geometric transformations as data augmentation, which workflow is valid?
+
+- **A)** Augment the entire dataset first, then split into train, validation, and test sets
+- **B)** Apply label-preserving augmentation strictly to the training split after splitting, keeping validation and test sets unmodified
+- **C)** Apply augmentation to training and validation sets, and evaluate only on augmented test samples
+- **D)** Add high-variance random noise to ground-truth labels `y_train` alongside `X_train`
+
+### Q7. Label-Preserving vs. Label-Destroying Augmentation
+Which of the following is an example of a **label-destroying** augmentation?
+
+- **A)** Adding mild Gaussian noise to standardized continuous sensor readings when class labels are unaffected
+- **B)** Applying small random crops to natural scene images while preserving the main subject
+- **C)** Horizontally flipping or vertically inverting handwritten digits where orientation distinguishes classes (such as `6` vs. `9`)
+- **D)** Using slight brightness shifts on outdoor daytime vehicle photos
+
+### Q8. Over-Regularization in Controlled Ablations
+During an ablation study on a small dataset with a compact network, you combine high dropout ($p = 0.6$), heavy feature jitter, and a very short early-stopping `patience = 2`, and observe poor performance on **both** training and validation sets. What is the most likely diagnosis?
+
+- **A)** Severe underfitting caused by overly aggressive regularization restricting effective capacity and training progress
+- **B)** Data leakage from the test set into the training loop
+- **C)** Incorrect use of `@` instead of element-wise multiplication
+- **D)** Exploding gradients caused by setting `keep_prob = 1.0`
+
+---
+
+## Answer Key & Explanations
+
+1. **Answer: B**
+   - **Explanation:** Dividing surviving activations (`mask == 1`) by $(1 - p)$ ensures $\mathbb{E}[\tilde{A}^{[l]}] = A^{[l]}$ during training. Because expected magnitudes already match inference time, dropout can simply be turned off during evaluation without modifying learned weights.
+
+2. **Answer: B**
+   - **Explanation:** Backpropagation must use the **same** binary mask $D^{[l]}$ and scaling factor $\frac{1}{1 - p}$ from the forward pass so gradients flow only through active units and preserve consistent gradient scaling. Using a new mask or omitting $\frac{1}{1 - p}$ breaks gradient consistency.
+
+3. **Answer: A**
+   - **Explanation:** Leaving dropout active during validation or testing randomly zeroes activations on every pass, making predictions and metrics noisy and non-deterministic instead of measuring the trained model cleanly.
+
+4. **Answer: A**
+   - **Explanation:** Early stopping typically waits for `patience` epochs without validation improvement before halting, meaning the network often continues past its best generalization point. Restoring the saved best checkpoint recovers the parameters that achieved the lowest validation loss.
+
+5. **Answer: C**
+   - **Explanation:** Using test loss to decide when to stop or which checkpoint to keep leaks information from the held-out test set into model selection, invalidating test metrics as an unbiased estimate of generalization. Model selection and early stopping must rely on validation metrics.
+
+6. **Answer: B**
+   - **Explanation:** Splitting first and augmenting **only** the training split prevents near-duplicate samples from leaking across train and validation/test splits and ensures validation and test sets evaluate clean, real-world inputs.
+
+7. **Answer: C**
+   - **Explanation:** Flipping or rotating orientation-sensitive symbols like `6` and `9` can change the true class label. Data augmentation must always preserve semantic labels.
+
+8. **Answer: A**
+   - **Explanation:** High dropout, heavy noise, and tight early stopping can collectively suppress capacity and halt optimization too early, leading to high training error as well as high validation error (underfitting).
+
+FILE: Day8\support\mcq_ans.md
+GIVEN / UPDATED: 2026-12-03 16:56:43 +0530
+----------------------------------------------------------------------
+# Session 8 — MCQ Answers & Examples
+
+**Track:** Next-Gen AI: Deep Neural Networks | **Topics:** Inverted Dropout, Early Stopping, Data Augmentation & Ablation Workflows
+
+---
+
+### Q1. Purpose of Inverted Dropout Scaling
+**Answer:** **B) To keep expected activation magnitudes consistent between training and deterministic test-time inference without rescaling weights at test time**
+
+- **Explanation:** During training with drop probability $p$, each neuron is kept with probability $1 - p$. Dividing surviving activations by $(1 - p)$ ensures $\mathbb{E}[\tilde{a}] = (1 - p) \cdot \frac{a}{1 - p} + p \cdot 0 = a$, so at test time you can run the network as-is without multiplying weights by $(1 - p)$.
+- **Example:** If $a = 10$ and $p = 0.5$ (keep_prob $= 0.5$), surviving activations are scaled to $10 / 0.5 = 20$. Half the time it's $20$ and half the time $0$, so the expected value is $0.5 \times 20 + 0.5 \times 0 = 10$, matching test time.
+
+---
+
+### Q2. Backward Pass Mask Alignment
+**Answer:** **B) $d\tilde{A}^{[l]} = \frac{dA^{[l]} \odot D^{[l]}}{1 - p}$**
+
+- **Explanation:** In the forward pass, $\tilde{A}^{[l]} = \frac{A^{[l]} \odot D^{[l]}}{1 - p}$. By the chain rule, the same cached mask $D^{[l]}$ and scaling factor $\frac{1}{1 - p}$ must be applied to the upstream gradient $dA^{[l]}$. Dropped units ($D^{[l]} = 0$) receive zero gradient, and kept units receive scaled gradients.
+- **Example:** If $A = [4, 6]$, $D = [1, 0]$, $p = 0.5$, then forward $\tilde{A} = [8, 0]$. If upstream gradient $dA = [2, 3]$, then $d\tilde{A} = \frac{[2, 3] \odot [1, 0]}{0.5} = [4, 0]$.
+
+---
+
+### Q3. Evaluation Mode & Determinism
+**Answer:** **A) Validation predictions become stochastic and non-deterministic across repeated passes over the same data**
+
+- **Explanation:** With dropout active, each forward pass samples a different random binary mask, causing the same validation sample to produce different outputs and noisy validation loss/accuracy. Always call `model.eval()` in PyTorch (or `training=False` in TensorFlow/Keras) during evaluation.
+- **Example:** Running `model(X_val)` twice in `model.train()` mode might output `[0.78, 0.22]` on the first pass and `[0.64, 0.36]` on the second pass for the exact same input.
+
+---
+
+### Q4. Early Stopping & Checkpoint Restoration
+**Answer:** **A) Because the final epoch after `patience` non-improving checks typically has higher validation loss than the earlier best epoch**
+
+- **Explanation:** Early stopping waits `patience` epochs *after* the best validation loss to confirm it isn't just temporary noise. By the time training stops, the model has usually begun to overfit, so restoring the saved best-epoch weights gives the optimal generalization performance.
+- **Example:** If best `val_loss = 0.21` occurs at epoch 15 with `patience = 5`, training stops at epoch 20 when `val_loss = 0.29`. Restoring the epoch 15 checkpoint recovers the `0.21` model.
+
+---
+
+### Q5. Early Stopping & Data Leakage
+**Answer:** **C) Monitoring test loss to choose the stopping epoch and best checkpoint**
+
+- **Explanation:** The test set must remain completely unseen during training and model selection. Using test loss to decide when to stop or which checkpoint to keep leaks test-set information into the model selection process, producing an overly optimistic test score.
+- **Example:** Stopping at epoch 12 because `test_loss` was lowest there means your reported test accuracy is tuned to that specific test set rather than measuring true unseen generalization.
+
+---
+
+### Q6. Strict Split Isolation for Data Augmentation
+**Answer:** **B) Apply label-preserving augmentation strictly to the training split after splitting, keeping validation and test sets unmodified**
+
+- **Explanation:** Augmenting *before* splitting allows near-duplicate augmented variants of the same original sample to land in both train and validation/test sets, causing data leakage and inflated evaluation metrics.
+- **Example:** Split `X, y` into `X_train, X_val, X_test` first, then add Gaussian jitter `X_train + noise` only to `X_train`. Leave `X_val` and `X_test` untouched.
+
+---
+
+### Q7. Label-Preserving vs. Label-Destroying Augmentation
+**Answer:** **C) Horizontally flipping or vertically inverting handwritten digits where orientation distinguishes classes (such as `6` vs. `9`)**
+
+- **Explanation:** Data augmentation must preserve the true label. Flipping or rotating orientation-sensitive classes changes their semantic meaning, which teaches the model incorrect labels.
+- **Example:** Vertically/horizontally flipping an image of `6` turns it into `9`, yet its label remains `6`—corrupting the training signal.
+
+---
+
+### Q8. Over-Regularization in Controlled Ablations
+**Answer:** **A) Severe underfitting caused by overly aggressive regularization restricting effective capacity and training progress**
+
+- **Explanation:** Dropping 60% of units ($p = 0.6$), adding heavy input noise, and stopping after only `patience = 2` epochs starves a compact network of capacity and training time, so it fails to fit even the training data.
+- **Example:** Both `train_acc` and `val_acc` plateau around 55% (near random guessing for binary classification) instead of `train_acc` climbing toward 90%+.
+
+FILE: Day8\support\mcq_ans_gradients.md
+GIVEN / UPDATED: 2026-12-03 16:56:43 +0530
+----------------------------------------------------------------------
+# Session 9 — MCQ Answers & Examples (Gradients & Gradient Checking)
+
+**Track:** Next-Gen AI: Deep Neural Networks | **Topics:** Vanishing & Exploding Gradients, Numerical Gradient Checking & Lab Diagnosis
+
+---
+
+### Q1. Vanishing Gradients & Chain-Rule Decay
+**Answer:** **A) Because each layer multiplies gradient terms by factors consistently smaller than $1$**
+
+- **Explanation:** By the chain rule, the gradient at layer $1$ is a product of Jacobians/derivatives from layers $L$ down to $1$. Since $\sigma'(z) \le 0.25$ for `sigmoid` (and near $0$ when saturated), multiplying many factors $< 1$ causes exponential decay.
+- **Example:** In a 10-layer sigmoid network where each layer contributes a factor of $\sim 0.25$, the gradient reaching layer 1 scales by $0.25^{10} \approx 9.5 \times 10^{-7}$.
+
+---
+
+### Q2. Effect of Vanishing Gradients on Learning
+**Answer:** **A) Early layers update very slowly or stall while deeper layers adapt more readily**
+
+- **Explanation:** Gradients near the output layer have fewer chain-rule multiplications, so they remain large enough to update weights. Early layers receive near-zero gradients, so their weights barely move.
+- **Example:** After 50 epochs, `||dW[5]||` might be `0.05` while `||dW[1]||` is `1e-8`, leaving early feature extractors essentially frozen at their random initialization.
+
+---
+
+### Q3. Exploding Gradients & Instabilities
+**Answer:** **B) Gradient norms grow exponentially with depth, causing wild parameter updates, oscillating loss, or `NaN` / `inf` values**
+
+- **Explanation:** When weight matrices have singular values $> 1$ (or large initialization), repeated multiplication across layers causes gradients to grow exponentially, leading to huge updates that overshoot and overflow floating-point limits.
+- **Example:** If each layer amplifies gradients by $2.0$ across 20 layers, the gradient scales by $2^{20} \approx 10^6$, causing loss to jump from `0.7` to `inf` or `NaN`.
+
+---
+
+### Q4. Silent `NaN` Propagation
+**Answer:** **A) It can silently poison parameter updates across subsequent iterations**
+
+- **Explanation:** In IEEE 754 floating-point arithmetic, any operation involving `NaN` produces `NaN`. Once a single `NaN` enters `W` via `W -= lr * dW`, all subsequent forward passes, losses, and gradients become `NaN`.
+- **Example:** If `dW[2][0, 3] = NaN`, then `W[2][0, 3]` becomes `NaN`, which makes `Z[2]`, `A[2]`, `loss`, and every downstream gradient `NaN` on the very next step.
+
+---
+
+### Q5. Central Finite-Difference Formula
+**Answer:** **A) $\frac{J(\theta_i + \varepsilon) - J(\theta_i - \varepsilon)}{2\varepsilon}$**
+
+- **Explanation:** Central difference evaluates $J$ symmetrically around $\theta_i$, canceling the first-order Taylor error term and achieving $O(\varepsilon^2)$ accuracy (much more accurate than forward difference $O(\varepsilon)$).
+- **Example:** For $J(\theta) = \theta^2$ at $\theta = 3$ with $\varepsilon = 10^{-5}$: $\frac{(3.00001)^2 - (2.99999)^2}{2 \times 10^{-5}} = \frac{9.0000600001 - 8.9999400001}{2 \times 10^{-5}} = 6.0$, matching $J'(3) = 2(3) = 6$.
+
+---
+
+### Q6. Choosing Step Size $\varepsilon$ in Gradient Checking
+**Answer:** **A) Too-small $\varepsilon$ suffers floating-point cancellation error; too-large $\varepsilon$ increases truncation error**
+
+- **Explanation:** When $\varepsilon$ is too small (e.g., $10^{-15}$), $J(\theta + \varepsilon)$ and $J(\theta - \varepsilon)$ are nearly identical in float64, losing significant digits upon subtraction. When $\varepsilon$ is too large (e.g., $10^{-1}$), higher-order Taylor terms distort the linear approximation.
+- **Example:** In `float64` (~15–17 digits of precision), $\varepsilon = 10^{-7}$ balances both errors, whereas $\varepsilon = 10^{-16}$ gives $J(\theta + \varepsilon) - J(\theta - \varepsilon) = 0.0$.
+
+---
+
+### Q7. Relative Error Target
+**Answer:** **A) Around $10^{-7}$ or smaller**
+
+- **Explanation:** Relative error is defined as $\text{rel\_err} = \frac{\|\nabla_{\text{ana}} - \nabla_{\text{num}}\|_2}{\|\nabla_{\text{ana}}\|_2 + \|\nabla_{\text{num}}\|_2}$. A value $\le 10^{-7}$ confirms your analytical backpropagation matches numerical differentiation.
+- **Example:** `rel_err = 3.2e-9` -> backprop is correct; `rel_err = 1.5e-2` -> likely a bug in backprop (e.g., missing transpose, wrong activation derivative, or missing `1/m` factor).
+
+---
+
+### Q8. Practical Lab Workflow for Gradient Checking
+**Answer:** **A) Finite differences perturb parameters one by one, so keeping dimensions small keeps checks fast, clear, and easy to debug**
+
+- **Explanation:** Numerical gradient checking requires $2N$ forward passes for $N$ parameters. On a 1-million-parameter network, that's 2 million forward passes, whereas a tiny 10-parameter slice finishes in milliseconds.
+- **Example:** Testing on a `2 -> 3 -> 1` network with `batch_size = 4` (~13 parameters) takes 26 fast forward passes and immediately exposes any shape or sign bug.
+
+FILE: Day8\support\mcq_q.md
+GIVEN / UPDATED: 2026-12-03 16:56:43 +0530
+----------------------------------------------------------------------
+# Session 8 — Multiple Choice Questions (MCQs)
+jdsfjk
+**Track:** Next-Gen AI: Deep Neural Networks | **Topics:** Inverted Dropout, Early Stopping, Data Augmentation & Ablation Workflows
+
+---
+
+## Questions
+
+### Q1. Purpose of Inverted Dropout Scaling
+In inverted dropout with drop probability $p$ (keep probability $1 - p$), why are surviving hidden activations divided by $(1 - p)$ during training?
+
+- **A)** To force gradients to decay exponentially across deep layers
+- **B)** To keep expected activation magnitudes consistent between training and deterministic test-time inference without rescaling weights at test time
+- **C)** To prevent validation loss from fluctuating across mini-batches
+- **D)** To convert binary masks into continuous L2 weight penalties
+
+### Q2. Backward Pass Mask Alignment
+During backpropagation through a hidden layer using inverted dropout with cached mask $D^{[l]}$ and drop rate $p$, which expression correctly propagates the upstream gradient $dA^{[l]}$?
+
+- **A)** $d\tilde{A}^{[l]} = dA^{[l]} \odot (1 - D^{[l]})$
+- **B)** $d\tilde{A}^{[l]} = \frac{dA^{[l]} \odot D^{[l]}}{1 - p}$
+- **C)** $d\tilde{A}^{[l]} = dA^{[l]} \cdot (1 - p)$ using a freshly sampled random mask
+- **D)** $d\tilde{A}^{[l]} = dA^{[l]} \odot D^{[l]}$ without dividing by $(1 - p)$
+
+### Q3. Evaluation Mode & Determinism
+A colleague evaluates a neural network on the validation set while dropout is still active ($p = 0.3$). What is the primary issue with this evaluation?
+
+- **A)** Validation predictions become stochastic and non-deterministic across repeated passes over the same data
+- **B)** Training weights are automatically overwritten with validation gradients
+- **C)** The forward pass skips activation functions completely
+- **D)** The loss function switches from cross-entropy to mean squared error
+
+### Q4. Early Stopping & Checkpoint Restoration
+Why is it standard practice in early stopping to save a snapshot of the model parameters whenever validation loss improves and restore that best snapshot after stopping?
+
+- **A)** Because the final epoch after `patience` non-improving checks typically has higher validation loss than the earlier best epoch
+- **B)** Because training loss is guaranteed to reach zero at the exact stopping epoch
+- **C)** Because saving checkpoints eliminates the need for a separate validation set
+- **D)** Because restoring weights automatically removes dead ReLU units
+
+### Q5. Early Stopping & Data Leakage
+Which early-stopping setup introduces data leakage into model selection?
+
+- **A)** Monitoring validation loss with `patience = 10` and restoring the lowest-validation-loss weights
+- **B)** Using a small `min_delta` to ignore tiny validation noise
+- **C)** Monitoring test loss to choose the stopping epoch and best checkpoint
+- **D)** Logging both training loss and validation loss per epoch while selecting checkpoints strictly by validation loss
+
+### Q6. Strict Split Isolation for Data Augmentation
+When applying Gaussian jitter or geometric transformations as data augmentation, which workflow is valid?
+
+- **A)** Augment the entire dataset first, then split into train, validation, and test sets
+- **B)** Apply label-preserving augmentation strictly to the training split after splitting, keeping validation and test sets unmodified
+- **C)** Apply augmentation to training and validation sets, and evaluate only on augmented test samples
+- **D)** Add high-variance random noise to ground-truth labels `y_train` alongside `X_train`
+
+### Q7. Label-Preserving vs. Label-Destroying Augmentation
+Which of the following is an example of a **label-destroying** augmentation?
+
+- **A)** Adding mild Gaussian noise to standardized continuous sensor readings when class labels are unaffected
+- **B)** Applying small random crops to natural scene images while preserving the main subject
+- **C)** Horizontally flipping or vertically inverting handwritten digits where orientation distinguishes classes (such as `6` vs. `9`)
+- **D)** Using slight brightness shifts on outdoor daytime vehicle photos
+
+### Q8. Over-Regularization in Controlled Ablations
+During an ablation study on a small dataset with a compact network, you combine high dropout ($p = 0.6$), heavy feature jitter, and a very short early-stopping `patience = 2`, and observe poor performance on **both** training and validation sets. What is the most likely diagnosis?
+
+- **A)** Severe underfitting caused by overly aggressive regularization restricting effective capacity and training progress
+- **B)** Data leakage from the test set into the training loop
+- **C)** Incorrect use of `@` instead of element-wise multiplication
+- **D)** Exploding gradients caused by setting `keep_prob = 1.0`
+
+---
+
+FILE: Day8\support\mcq_q_gradients.md
+GIVEN / UPDATED: 2026-12-03 15:59:05 +0530
+----------------------------------------------------------------------
+# Session 9 — Multiple Choice Questions (MCQs)
+
+**Track:** Next-Gen AI: Deep Neural Networks | **Topics:** Vanishing & Exploding Gradients, Numerical Gradient Checking & Lab Diagnosis
+
+---
+
+## Questions
+
+### Q1. Vanishing Gradients & Chain-Rule Decay
+In a multi-layer network, why do gradients often shrink exponentially as they backpropagate toward earlier layers when using small weight scales or saturated `sigmoid` / `tanh` activations?
+
+- **A)** Because each layer multiplies gradient terms by factors consistently smaller than $1$
+- **B)** Because the loss function automatically divides early-layer gradients by the batch size twice
+- **C)** Because `sigmoid` has a derivative greater than $1$ across all inputs
+- **D)** Because earlier layers only update once every $L$ epochs
+
+### Q2. Effect of Vanishing Gradients on Learning
+When vanishing gradients occur in a deep network, what typically happens during training?
+
+- **A)** Early layers update very slowly or stall while deeper layers adapt more readily
+- **B)** All weights immediately become `NaN` on epoch 1
+- **C)** Training loss drops to zero on the first forward pass
+- **D)** The network stops using activation functions in hidden layers
+
+### Q3. Exploding Gradients & Instabilities
+Which symptom is most characteristic of **exploding gradients** in a deep network?
+
+- **A)** Early-layer gradients shrink to near zero while later layers overfit
+- **B)** Gradient norms grow exponentially with depth, causing wild parameter updates, oscillating loss, or `NaN` / `inf` values
+- **C)** Validation loss becomes strictly deterministic across random seeds
+- **D)** Every activation output is clamped to exact integers
+
+### Q4. Silent `NaN` Propagation
+Why is a single `NaN` appearing in `dW` or `db` during training dangerous even if you do not crash immediately?
+
+- **A)** It can silently poison parameter updates across subsequent iterations
+- **B)** It forces the learning rate to increase tenfold automatically
+- **C)** It converts matrix multiplications `@` into element-wise products `*`
+- **D)** It deletes the validation dataset from memory
+
+### Q5. Central Finite-Difference Formula
+Which formula represents a **central finite-difference** approximation for parameter $\theta_i$ with step size $\varepsilon$?
+
+- **A)** $\frac{J(\theta_i + \varepsilon) - J(\theta_i - \varepsilon)}{2\varepsilon}$
+- **B)** $\frac{J(\theta_i + \varepsilon) + J(\theta_i - \varepsilon)}{\varepsilon^2}$
+- **C)** $\frac{J(\theta_i) - J(0)}{\varepsilon}$
+- **D)** $2\varepsilon \cdot \left(J(\theta_i + \varepsilon) - J(\theta_i - \varepsilon)\right)$
+
+### Q6. Choosing Step Size $\varepsilon$ in Gradient Checking
+When running numerical gradient checking, what happens if $\varepsilon$ is chosen **too small** vs. **too large**?
+
+- **A)** Too-small $\varepsilon$ suffers floating-point cancellation error; too-large $\varepsilon$ increases truncation error
+- **B)** Too-small $\varepsilon$ causes exploding weights; too-large $\varepsilon$ turns `tanh` into a step function
+- **C)** Too-small $\varepsilon$ skips bias terms; too-large $\varepsilon$ disables backpropagation
+- **D)** Step size $\varepsilon$ has no effect on numerical accuracy
+
+### Q7. Relative Error Target
+For a smooth objective and a well-chosen $\varepsilon$ (such as $10^{-6}$ to $10^{-7}$), roughly what relative error (`rel_err`) indicates a healthy match between analytical and numerical gradients?
+
+- **A)** Around $10^{-7}$ or smaller
+- **B)** Around $0.5$ to $1.0$
+- **C)** Around $10$ to $100$
+- **D)** Exactly equal to the number of layers $L$
+
+### Q8. Practical Lab Workflow for Gradient Checking
+During the Session 9 lab, why is it recommended to run gradient checking on a **small** parameter slice/network rather than a huge batch or massive deep model?
+
+- **A)** Finite differences perturb parameters one by one, so keeping dimensions small keeps checks fast, clear, and easy to debug
+- **B)** Gradient checking only works when batch size is equal to `1` and hidden size is `1`
+- **C)** Large networks cannot compute `rel_err` in floating-point arithmetic
+- **D)** Small networks automatically eliminate vanishing gradients without changing initialization
+
+---
+
+FILE: Day8\support\mcq_q_gradients_ans.md
+GIVEN / UPDATED: 2026-12-03 16:57:22 +0530
+----------------------------------------------------------------------
+# Session 9 — Multiple Choice Questions (MCQs)
+
+**Track:** Next-Gen AI: Deep Neural Networks | **Topics:** Vanishing & Exploding Gradients, Numerical Gradient Checking & Lab Diagnosis
+
+---
+
+## Questions
+
+### Q1. Vanishing Gradients & Chain-Rule Decay
+In a multi-layer network, why do gradients often shrink exponentially as they backpropagate toward earlier layers when using small weight scales or saturated `sigmoid` / `tanh` activations?
+
+- **A)** Because each layer multiplies gradient terms by factors consistently smaller than $1$
+- **B)** Because the loss function automatically divides early-layer gradients by the batch size twice
+- **C)** Because `sigmoid` has a derivative greater than $1$ across all inputs
+- **D)** Because earlier layers only update once every $L$ epochs
+
+### Q2. Effect of Vanishing Gradients on Learning
+When vanishing gradients occur in a deep network, what typically happens during training?
+
+- **A)** Early layers update very slowly or stall while deeper layers adapt more readily
+- **B)** All weights immediately become `NaN` on epoch 1
+- **C)** Training loss drops to zero on the first forward pass
+- **D)** The network stops using activation functions in hidden layers
+
+### Q3. Exploding Gradients & Instabilities
+Which symptom is most characteristic of **exploding gradients** in a deep network?
+
+- **A)** Early-layer gradients shrink to near zero while later layers overfit
+- **B)** Gradient norms grow exponentially with depth, causing wild parameter updates, oscillating loss, or `NaN` / `inf` values
+- **C)** Validation loss becomes strictly deterministic across random seeds
+- **D)** Every activation output is clamped to exact integers
+
+### Q4. Silent `NaN` Propagation
+Why is a single `NaN` appearing in `dW` or `db` during training dangerous even if you do not crash immediately?
+
+- **A)** It can silently poison parameter updates across subsequent iterations
+- **B)** It forces the learning rate to increase tenfold automatically
+- **C)** It converts matrix multiplications `@` into element-wise products `*`
+- **D)** It deletes the validation dataset from memory
+
+### Q5. Central Finite-Difference Formula
+Which formula represents a **central finite-difference** approximation for parameter $\theta_i$ with step size $\varepsilon$?
+
+- **A)** $\frac{J(\theta_i + \varepsilon) - J(\theta_i - \varepsilon)}{2\varepsilon}$
+- **B)** $\frac{J(\theta_i + \varepsilon) + J(\theta_i - \varepsilon)}{\varepsilon^2}$
+- **C)** $\frac{J(\theta_i) - J(0)}{\varepsilon}$
+- **D)** $2\varepsilon \cdot \left(J(\theta_i + \varepsilon) - J(\theta_i - \varepsilon)\right)$
+
+### Q6. Choosing Step Size $\varepsilon$ in Gradient Checking
+When running numerical gradient checking, what happens if $\varepsilon$ is chosen **too small** vs. **too large**?
+
+- **A)** Too-small $\varepsilon$ suffers floating-point cancellation error; too-large $\varepsilon$ increases truncation error
+- **B)** Too-small $\varepsilon$ causes exploding weights; too-large $\varepsilon$ turns `tanh` into a step function
+- **C)** Too-small $\varepsilon$ skips bias terms; too-large $\varepsilon$ disables backpropagation
+- **D)** Step size $\varepsilon$ has no effect on numerical accuracy
+
+### Q7. Relative Error Target
+For a smooth objective and a well-chosen $\varepsilon$ (such as $10^{-6}$ to $10^{-7}$), roughly what relative error (`rel_err`) indicates a healthy match between analytical and numerical gradients?
+
+- **A)** Around $10^{-7}$ or smaller
+- **B)** Around $0.5$ to $1.0$
+- **C)** Around $10$ to $100$
+- **D)** Exactly equal to the number of layers $L$
+
+### Q8. Practical Lab Workflow for Gradient Checking
+During the Session 9 lab, why is it recommended to run gradient checking on a **small** parameter slice/network rather than a huge batch or massive deep model?
+
+- **A)** Finite differences perturb parameters one by one, so keeping dimensions small keeps checks fast, clear, and easy to debug
+- **B)** Gradient checking only works when batch size is equal to `1` and hidden size is `1`
+- **C)** Large networks cannot compute `rel_err` in floating-point arithmetic
+- **D)** Small networks automatically eliminate vanishing gradients without changing initialization
+
+---
+
+
+## Answer Key & Explanations
+
+1. **Answer: A**
+   - **Explanation:** Backpropagation multiplies chain-rule terms across layers. When those factors (from small weights or saturated activation derivatives like `sigmoid` with max derivative $0.25$) are less than $1$, multiplying many of them together shrinks the gradient exponentially toward zero.
+
+2. **Answer: A**
+   - **Explanation:** As the error signal decays while moving backward toward the input, early layers receive tiny updates and learn slowly or stall, whereas layers closer to the output still get stronger signals.
+
+3. **Answer: B**
+   - **Explanation:** When layer-to-layer gradient multipliers exceed $1$ repeatedly across depth, gradient magnitudes grow rapidly—leading to unstable jumps, oscillating loss, or `NaN` / `inf` overflow.
+
+4. **Answer: A**
+   - **Explanation:** Subtracting `lr * dW` when `dW` contains `NaN` produces `NaN` weights, which then infect forward activations, losses, and gradients on later steps if not caught early.
+
+5. **Answer: A**
+   - **Explanation:** Central finite differences evaluate the objective slightly above ($\theta_i + \varepsilon$) and slightly below ($\theta_i - \varepsilon$) $\theta_i$, dividing the difference by $2\varepsilon$ for higher accuracy than a one-sided difference.
+
+6. **Answer: A**
+   - **Explanation:** A tiny $\varepsilon$ loses precision when subtracting nearly equal floating-point numbers (cancellation/round-off error), while a large $\varepsilon$ averages over too wide an interval (truncation error).
+
+7. **Answer: A**
+   - **Explanation:** A relative error around $10^{-7}$ or smaller (in `float64`) confirms that analytical backpropagation matches the numerical derivative closely; larger discrepancies usually point to a bug in backprop or loss/gradient math.
+
+8. **Answer: A**
+   - **Explanation:** Numerical gradient checking perturbs entries individually, which adds overhead on large models or big batches. Verifying on a small slice or compact network makes it fast and practical before running larger experiments.
+
+======================================================================
+  END OF DAY8
+======================================================================
+
+
+######################################################################
+  DAY9
+######################################################################
+
+FILE: Day9\support\mcq_a.md
+GIVEN / UPDATED: 2026-12-04 12:26:49 +0530
+----------------------------------------------------------------------
+# Session 10 — Multiple Choice Questions (MCQs)
+
+**Track:** Next-Gen AI: Deep Neural Networks | **Topics:** Input/Feature Normalization, Batch Normalization, LayerNorm/GroupNorm/InstanceNorm & Lab Practices
+
+---
+
+## Questions
+
+### Q1. Input Normalization vs. Activation Normalization
+Why does normalizing raw input features before training alone not completely prevent shifting distributions inside a deep neural network?
+
+- **A)** Because as earlier layer weights update during training, intermediate pre-activations and activations inside deeper layers can still shift in scale and distribution
+- **B)** Because input standardization sets all hidden layer biases to zero permanently
+- **C)** Because activation normalization disables backpropagation across hidden layers
+- **D)** Because raw inputs cannot be standardized when using gradient descent
+
+### Q2. Fitting Input Scalers Safely
+When preparing train, validation, and test splits with a feature scaler (such as standardization to zero mean and unit variance), which practice prevents data leakage?
+
+- **A)** Fit the scaler strictly on the training set and apply the learned scaling parameters to the validation and test sets
+- **B)** Fit the scaler on the combined train, validation, and test data together before splitting
+- **C)** Fit a separate scaler on the test set during final evaluation
+- **D)** Skip scaling the training set and scale only the validation set
+
+### Q3. Batch Normalization Affine Transform
+In Batch Normalization over a mini-batch $B = \{x_1, \dots, x_m\}$, after normalizing $\hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}$, what do the learnable parameters $\gamma$ and $\beta$ do in $y_i = \gamma \hat{x}_i + \beta$?
+
+- **A)** They allow the network to learn an appropriate scale and shift so normalized activations are not forced into a rigid unit-variance, zero-mean representation if another scale is helpful
+- **B)** They replace the loss function with L1 regularization
+- **C)** They convert mini-batch gradients into exact second-order Hessians
+- **D)** They drop random neurons with probability $p$ during inference
+
+### Q4. Running Population Statistics at Inference Time
+Why does Batch Normalization track running population estimates $\mu_{\text{pop}}$ and $\sigma_{\text{pop}}^2$ (via momentum/moving averages) during training?
+
+- **A)** So evaluation and inference can use fixed population statistics deterministically when mini-batches are absent or small
+- **B)** So training loss is computed exclusively on the test split
+- **C)** So $\epsilon$ can be removed from the variance denominator during training
+- **D)** So learning rate is automatically set to zero after epoch 1
+
+### Q5. Small Mini-Batch Size Edge Case in BatchNorm
+What issue can arise when applying Batch Normalization with a mini-batch size of $1$ or very small batches?
+
+- **A)** Batch variance $\sigma_B^2$ can become noisy or zero-variance, making careful $\epsilon$ handling and running statistics important
+- **B)** The network automatically switches to Layer Normalization without warning
+- **C)** Learnable parameters $\gamma$ and $\beta$ are deleted from the layer
+- **D)** Forward propagation skips matrix multiplication completely
+
+### Q6. LayerNorm vs. BatchNorm
+How does **Layer Normalization (LayerNorm)** differ from **Batch Normalization**?
+
+- **A)** LayerNorm normalizes across features within each individual sample independently of batch size, whereas BatchNorm computes statistics across samples in a mini-batch
+- **B)** LayerNorm requires `batch_size = 128` or larger to work
+- **C)** BatchNorm normalizes within a single feature across time only, ignoring sample batches
+- **D)** LayerNorm is only used when input features have negative values
+
+### Q7. GroupNorm and InstanceNorm Use Cases
+Which pairing accurately describes **Group Normalization (GroupNorm)** and **Instance Normalization (InstanceNorm)**?
+
+- **A)** GroupNorm divides channels into groups and normalizes within each group per sample, while InstanceNorm normalizes per channel per single sample (common in style transfer and image generation)
+- **B)** GroupNorm normalizes across the entire training set at once, while InstanceNorm normalizes across all layers simultaneously
+- **C)** GroupNorm is only for text embeddings, while InstanceNorm is only for decision trees
+- **D)** Neither GroupNorm nor InstanceNorm works per sample
+
+### Q8. Evaluation Mode Mistake in Normalization Labs
+During a normalization lab, you evaluate a BatchNorm model on validation/test data while leaving training/mini-batch statistics active instead of using inference mode (`training=False` / running population stats). What is the likely consequence?
+
+- **A)** Predictions can become inconsistent or dependent on the evaluation batch rather than using steady learned population statistics
+- **B)** The test set labels are automatically updated to match predictions
+- **C)** `gamma` and `beta` are reset to `1.0` and `0.0`
+- **D)** Gradient descent runs an extra epoch on the test set
+
+---
+
+## Answer Key & Explanations
+
+1. **Answer: A**
+   - **Explanation:** Scaling inputs at the entry layer helps raw features, but as weights in earlier layers update during training, the distributions of hidden pre-activations and activations can still shift—motivating activation normalization inside the network.
+
+2. **Answer: A**
+   - **Explanation:** Fitting scalers strictly on the training split and applying those parameters to validation and test splits prevents information from validation/test sets from leaking into preprocessing.
+
+3. **Answer: A**
+   - **Explanation:** Normalizing centers and scales values per batch, while learnable $\gamma$ (scale) and $\beta$ (shift) give the layer flexibility to restore or adapt scale and offset as needed for the task.
+
+4. **Answer: A**
+   - **Explanation:** Running population mean and variance estimates accumulate statistics across training so inference/evaluation remains stable and deterministic even when evaluating single examples or small batches.
+
+5. **Answer: A**
+   - **Explanation:** With a batch size of $1$ or tiny batches, sample variance estimates are noisy or zero, which is why $\epsilon$ and population/running statistics (or batch-independent norms like LayerNorm/GroupNorm) matter.
+
+6. **Answer: A**
+   - **Explanation:** BatchNorm relies on statistics across samples in a mini-batch, whereas LayerNorm normalizes across features within each sample independently of batch size—making LayerNorm popular in Transformers and sequence models.
+
+7. **Answer: A**
+   - **Explanation:** GroupNorm groups channels and normalizes per group within each sample (helpful for vision with small batch sizes), while InstanceNorm normalizes per channel within each sample (commonly used in style transfer and generative image models).
+
+8. **Answer: A**
+   - **Explanation:** Running evaluation with `training=False` ensures BatchNorm uses stored running population mean and variance rather than per-batch statistics, keeping evaluation consistent and free of batch-dependent noise.
+
+FILE: Day9\support\mcq_ans.md
+GIVEN / UPDATED: 2026-12-04 12:07:34 +0530
+----------------------------------------------------------------------
+# Session 10 — Questions, Answers & Explanations
+
+**Track:** Next-Gen AI: Deep Neural Networks | **Topics:** Input/Feature Normalization, Batch Normalization, LayerNorm/GroupNorm/InstanceNorm & Lab Practices
+
+---
+
+## Part 1: Multiple Choice Questions (`mcq_q.md`)
+
+### Q1. Input Normalization vs. Activation Normalization
+Why does normalizing raw input features before training alone not completely prevent shifting distributions inside a deep neural network?
+
+- **A)** Because as earlier layer weights update during training, intermediate pre-activations and activations inside deeper layers can still shift in scale and distribution
+- **B)** Because input standardization sets all hidden layer biases to zero permanently
+- **C)** Because activation normalization disables backpropagation across hidden layers
+- **D)** Because raw inputs cannot be standardized when using gradient descent
+
+**Answer:** **A**
+- **Explanation:** Standardizing raw inputs only stabilizes the entry layer. During training, every gradient step changes earlier-layer weights, which shifts the distribution of inputs seen by deeper layers (Internal Covariate Shift).
+- **Example:** Even if `X_train` is standardized to mean `0` and std `1`, after 10 epochs `W[1]` and `W[2]` may grow large, pushing `Z[3]` to values like `[-50, +80]` and saturating activations.
+
+---
+
+### Q2. Fitting Input Scalers Safely
+When preparing train, validation, and test splits with a feature scaler (such as standardization to zero mean and unit variance), which practice prevents data leakage?
+
+- **A)** Fit the scaler strictly on the training set and apply the learned scaling parameters to the validation and test sets
+- **B)** Fit the scaler on the combined train, validation, and test data together before splitting
+- **C)** Fit a separate scaler on the test set during final evaluation
+- **D)** Skip scaling the training set and scale only the validation set
+
+**Answer:** **A**
+- **Explanation:** Computing mean/std on validation or test data leaks information about unseen samples into the training pipeline. Always `fit_transform` on `X_train`, and `transform` only on `X_val` and `X_test`.
+- **Example:**
+  ```python
+  scaler.fit(X_train)
+  X_train_s = scaler.transform(X_train)
+  X_val_s   = scaler.transform(X_val)
+  X_test_s  = scaler.transform(X_test)
+  ```
+
+---
+
+### Q3. Batch Normalization Affine Transform
+In Batch Normalization over a mini-batch $B = \{x_1, \dots, x_m\}$, after normalizing $\hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}$, what do the learnable parameters $\gamma$ and $\beta$ do in $y_i = \gamma \hat{x}_i + \beta$?
+
+- **A)** They allow the network to learn an appropriate scale and shift so normalized activations are not forced into a rigid unit-variance, zero-mean representation if another scale is helpful
+- **B)** They replace the loss function with L1 regularization
+- **C)** They convert mini-batch gradients into exact second-order Hessians
+- **D)** They drop random neurons with probability $p$ during inference
+
+**Answer:** **A**
+- **Explanation:** Forcing every layer's output to mean `0`, variance `1` can restrict representational power (e.g., confining inputs to the linear region of `sigmoid`/`tanh`). Learnable $\gamma$ and $\beta$ let the network recover any optimal scale and shift—even the identity transform if needed.
+- **Example:** If $\hat{x} = [-1, 0, 1]$ and the network learns $\gamma = 3, \beta = 2$, the output becomes $y = [-1, 2, 5]$.
+
+---
+
+### Q4. Running Population Statistics at Inference Time
+Why does Batch Normalization track running population estimates $\mu_{\text{pop}}$ and $\sigma_{\text{pop}}^2$ (via momentum/moving averages) during training?
+
+- **A)** So evaluation and inference can use fixed population statistics deterministically when mini-batches are absent or small
+- **B)** So training loss is computed exclusively on the test split
+- **C)** So $\epsilon$ can be removed from the variance denominator during training
+- **D)** So learning rate is automatically set to zero after epoch 1
+
+**Answer:** **A**
+- **Explanation:** At test time you often predict on a single sample (`batch_size = 1`), where mini-batch mean/variance is undefined or noisy. Tracking running $\mu_{\text{pop}}$ and $\sigma_{\text{pop}}^2$ during training makes inference deterministic and batch-independent.
+- **Example:** Running `model(x_single)` in `model.eval()` uses the saved `running_mean` and `running_var` rather than computing variance over 1 sample.
+
+---
+
+### Q5. Small Mini-Batch Size Edge Case in BatchNorm
+What issue can arise when applying Batch Normalization with a mini-batch size of $1$ or very small batches?
+
+- **A)** Batch variance $\sigma_B^2$ can become noisy or zero-variance, making careful $\epsilon$ handling and running statistics important
+- **B)** The network automatically switches to Layer Normalization without warning
+- **C)** Learnable parameters $\gamma$ and $\beta$ are deleted from the layer
+- **D)** Forward propagation skips matrix multiplication completely
+
+**Answer:** **A**
+- **Explanation:** With `batch_size = 1`, $\sigma_B^2 = 0$, so without $\epsilon$ you would divide by zero; with very small batches (`batch_size = 2..4`), $\mu_B$ and $\sigma_B^2$ fluctuate wildly.
+- **Example:** For a single-item batch `[50]`, $\mu_B = 50$ and $\sigma_B^2 = 0$. Without $\epsilon$, $\frac{50 - 50}{\sqrt{0}}$ is `NaN`; with $\epsilon = 10^{-5}$, it stays finite, and `LayerNorm` avoids batch-size dependence altogether.
+
+---
+
+### Q6. LayerNorm vs. BatchNorm
+How does **Layer Normalization (LayerNorm)** differ from **Batch Normalization**?
+
+- **A)** LayerNorm normalizes across features within each individual sample independently of batch size, whereas BatchNorm computes statistics across samples in a mini-batch
+- **B)** LayerNorm requires `batch_size = 128` or larger to work
+- **C)** BatchNorm normalizes within a single feature across time only, ignoring sample batches
+- **D)** LayerNorm is only used when input features have negative values
+
+**Answer:** **A**
+- **Explanation:** BatchNorm normalizes each feature across the batch dimension $(N)$, whereas LayerNorm normalizes across the feature dimension $(D)$ for each sample independently—making LayerNorm ideal for Transformers, RNNs, and small-batch training.
+- **Example:** For a batch of 2 samples with 3 features `[[1, 2, 3], [10, 20, 30]]`:
+  - **BatchNorm** computes means per column: `[5.5, 11.0, 16.5]`.
+  - **LayerNorm** computes means per row: `[2.0]` for sample 1 and `[20.0]` for sample 2.
+
+---
+
+### Q7. GroupNorm and InstanceNorm Use Cases
+Which pairing accurately describes **Group Normalization (GroupNorm)** and **Instance Normalization (InstanceNorm)**?
+
+- **A)** GroupNorm divides channels into groups and normalizes within each group per sample, while InstanceNorm normalizes per channel per single sample (common in style transfer and image generation)
+- **B)** GroupNorm normalizes across the entire training set at once, while InstanceNorm normalizes across all layers simultaneously
+- **C)** GroupNorm is only for text embeddings, while InstanceNorm is only for decision trees
+- **D)** Neither GroupNorm nor InstanceNorm works per sample
+
+**Answer:** **A**
+- **Explanation:** Both normalize per sample (independent of batch size). GroupNorm groups channels (e.g., 32 channels into 8 groups of 4), while InstanceNorm normalizes each individual channel $(H \times W)$ separately.
+- **Example:** For a single image of shape `(1, 64, 32, 32)`:
+  - **InstanceNorm** computes 64 separate `(mean, var)` pairs (one per channel).
+  - **GroupNorm** with `num_groups=8` computes 8 `(mean, var)` pairs (each over 8 channels).
+
+---
+
+### Q8. Evaluation Mode Mistake in Normalization Labs
+During a normalization lab, you evaluate a BatchNorm model on validation/test data while leaving training/mini-batch statistics active instead of using inference mode (`training=False` / running population stats). What is the likely consequence?
+
+- **A)** Predictions can become inconsistent or dependent on the evaluation batch rather than using steady learned population statistics
+- **B)** The test set labels are automatically updated to match predictions
+- **C)** `gamma` and `beta` are reset to `1.0` and `0.0`
+- **D)** Gradient descent runs an extra epoch on the test set
+
+**Answer:** **A**
+- **Explanation:** Leaving `training=True` during evaluation makes each sample's prediction depend on whatever other samples happen to be in that validation/test batch, breaking determinism.
+- **Example:** Evaluating the same image `x` alongside `[x, imgA, imgB]` vs. `[x, imgC, imgD]` in `model.train()` mode produces different logits for `x` because the batch mean/variance changes.
+
+---
+
+## Part 2: Quick Practice Questions (`assignment.md`)
+
+### Q1. Recipe Scaling
+Scaling `200` grams of flour and `2` grams of salt before mixing is most like:
+- **A)** Input / feature normalization
+- **B)** Pruning layers during inference
+- **C)** Removing all biases from the network
+
+**Answer:** **A**
+- **Explanation:** Putting raw input features on a comparable scale before feeding them into the model is input/feature normalization.
+
+---
+
+### Q2. Running Averages at Inference
+Why keep a running population average while training with mini-batches like `[4, 10, 16]`?
+- **A)** So evaluation and inference can use steady learned statistics instead of noisy or missing mini-batch stats
+- **B)** So training stops after the first mini-batch
+- **C)** So test labels are used to update weights
+
+**Answer:** **A**
+- **Explanation:** At inference time, you may only have 1 sample, so using the running population mean and variance keeps predictions stable and deterministic.
+
+---
+
+### Q3. Single-Item Batch (`[50]`)
+What happens when a batch has only one item like `[50]` and variance is tiny or zero?
+- **A)** Variance is noisy or zero, making $\epsilon$ and running statistics (or batch-independent normalization) important
+- **B)** The network automatically doubles the learning rate
+- **C)** All weights become negative integers
+
+**Answer:** **A**
+- **Explanation:** A single-item batch has zero variance, so $\epsilon$ prevents division by zero, and running statistics or `LayerNorm` prevent instability.
+
+======================================================================
+  END OF DAY9
+======================================================================
+
+

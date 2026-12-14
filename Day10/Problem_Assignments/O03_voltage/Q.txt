@@ -1,0 +1,33 @@
+Grid Voltage Sag Classification
+
+Context: grid_sag_events.csv (48 rows) holds 6 sensor columns (v_rms_pu, thd_pct, harm_5_pct, load_mw, pf_lag, xfmr_temp_c) and binary target sag_event (0/1). Several borderline rows have competing feature signals; a shallow linear boundary misses them, while an unguarded network memorizes the split.
+
+Deliverable: Complete capstone_grid_todo.ipynb using PyTorch and scikit-learn. No data leakage.
+
+Constraints & Checks:
+
+Split 75/25 stratified (SEED=42); scale strictly from the training fold.
+
+Expand training rows only via zero-mean additive jitter (4 replicas, sigma=0.09).
+
+Network GridSagNet: 6 -> 36 -> 18 -> 1; mix ReLU and Tanh across hidden blocks; apply dropout on hidden activations (0.35, 0.20); emit logits only.
+
+Optimize with Adam (lr=3e-3, weight_decay=2e-2). Track sum of Frobenius norms across weight matrices each epoch. Stop early on validation loss stagnation (patience=30, min_delta=1e-4) and restore the winning state_dict.
+
+Plot loss and norm trajectories. Print ROC-AUC and accuracy across [0.25, 0.5, 0.75]. Plot confusion matrix at 0.5. Score probe [0.91, 6.2, 3.8, 142.0, 0.86, 79.0] (use scaler.transform, not fit_transform).
+
+
+
+v_rms_pu — Root-mean-square voltage in per-unit (pu, ratio to nominal; values below 0.90 signal a dip).
+
+thd_pct — Total harmonic distortion (%, overall waveform distortion from non-sinusoidal harmonics).
+
+harm_5_pct — 5th harmonic distortion (%, 5th harmonic share; 250 Hz on 50 Hz grids or 300 Hz on 60 Hz grids).
+
+load_mw — Active power load (MW, megawatts of real power drawn by the feeder).
+
+pf_lag — Lagging power factor (dimensionless 0–1, real-to-apparent power ratio for inductive loads).
+
+xfmr_temp_c — Transformer temperature (°C, thermal operating state of the step-down transformer).
+
+sag_event — Voltage sag event label (0 = normal operating window, 1 = sag event recorded).
