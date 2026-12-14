@@ -1,0 +1,20 @@
+source ~/tensorflow-project/tf-env/bin/activate
+
+cd ~/tensorflow-project
+
+python "/mnt/c/Users/Hey_Nerd/Desktop/MLCDAC/O10_cdac_DL_23_nov_2026/Day1/O01_basics/O03_tensorflow.py"
+
+nvidia-smi
+
+wsl -d Ubuntu-22.04gg
+
+
+. Your regular workflow
+1. Open PowerShell
+   wsl -d Ubuntu-22.04
+2. Activate TensorFlow
+   source ~/tensorflow-project/tf-env/bin/activate
+3. Run your Python practical
+   python your_script.py
+4. Check GPU
+   nvidia-smi
